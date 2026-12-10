@@ -3,115 +3,146 @@
 @tailwind utilities;
 
 /* ================================================================
-   PREMIUM LIGHT GLASSMORPHISM DESIGN SYSTEM
-   Background: #F5F1FF  Primary: #7028F5  Blue: #176BFF
-   Cyan: #00D9E8  Pink: #F45BDA  Ink: #111638
+   PREMIUM DUAL-THEME GLASSMORPHISM DESIGN SYSTEM
+   Light: Pearl White  Dark: Deep Navy
 ================================================================ */
 
+/* ── LIGHT theme tokens (default) ──────────────────────────── */
 :root {
-  --canvas:        #F5F1FF;
+  --canvas:        #F7F6FC;
+  --canvas2:       #EFEBFF;
   --surface:       #FFFFFF;
-  --purple:        #7028F5;
-  --blue:          #176BFF;
-  --cyan:          #00D9E8;
+  --purple:        #7047E8;
+  --blue:          #3978FF;
+  --cyan:          #16C7D9;
   --pink:          #F45BDA;
-  --ink:           #111638;
+  --ink:           #17152B;
+  --ink2:          #3C3A58;
   --ink-muted:     #6B6F8E;
-  --radius-card:   1.5rem;
+  --border:        rgba(112, 71, 232, 0.14);
+  --card-bg:       rgba(255, 255, 255, 0.78);
+  --card-border:   rgba(255, 255, 255, 0.90);
+  --chip-bg:       rgba(255, 255, 255, 0.70);
+  --nav-bg:        rgba(247, 246, 252, 0.88);
+  --input-bg:      rgba(255, 255, 255, 0.90);
+  --skill-bg:      rgba(255, 255, 255, 0.80);
+  --skill-border:  rgba(112, 71, 232, 0.15);
+  --divider:       rgba(112, 71, 232, 0.12);
+  --timeline-ring: rgba(247, 246, 252, 1);
+  --section-alt:   rgba(112, 71, 232, 0.025);
+  --scrollbar-track: #F7F6FC;
 }
 
+/* ── DARK theme tokens ──────────────────────────────────────── */
+.dark {
+  --canvas:        #0B1020;
+  --canvas2:       #151B30;
+  --surface:       #0F1428;
+  --purple:        #916BFF;
+  --blue:          #547BFF;
+  --cyan:          #22D3EE;
+  --pink:          #F472B6;
+  --ink:           #F5F5FF;
+  --ink2:          #D1D5F5;
+  --ink-muted:     #8B8FB5;
+  --border:        rgba(145, 107, 255, 0.18);
+  --card-bg:       rgba(23, 30, 51, 0.90);
+  --card-border:   rgba(145, 107, 255, 0.14);
+  --chip-bg:       rgba(255, 255, 255, 0.06);
+  --nav-bg:        rgba(11, 16, 32, 0.92);
+  --input-bg:      rgba(23, 30, 51, 0.90);
+  --skill-bg:      rgba(255, 255, 255, 0.05);
+  --skill-border:  rgba(145, 107, 255, 0.18);
+  --divider:       rgba(145, 107, 255, 0.12);
+  --timeline-ring: rgba(11, 16, 32, 1);
+  --section-alt:   rgba(145, 107, 255, 0.04);
+  --scrollbar-track: #0B1020;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
   background-color: var(--canvas);
   color: var(--ink);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
-
 body {
   background-color: var(--canvas);
   color: var(--ink);
   overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
-
-::selection {
-  background: rgba(112, 40, 245, 0.2);
-  color: var(--ink);
-}
+::selection { background: rgba(112, 71, 232, 0.25); color: var(--ink); }
 
 /* ── Scrollbar ─────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 7px; }
-::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7028F5, #00D9E8);
+  background: linear-gradient(180deg, var(--purple), var(--cyan));
   border-radius: 9999px;
 }
 
-/* ── Light glassmorphism ────────────────────────────────────── */
-.glass {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 40px rgba(112, 40, 245, 0.10);
-}
-
+/* ── Glassmorphism ──────────────────────────────────────────── */
 .glass-nav {
-  background: rgba(245, 241, 255, 0.82);
+  background: var(--nav-bg);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid rgba(112, 40, 245, 0.12);
-  box-shadow: 0 4px 32px rgba(112, 40, 245, 0.08);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
+  transition: background 0.4s ease, border-color 0.4s ease;
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--card-bg);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow: 0 8px 40px rgba(112, 40, 245, 0.10);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.10);
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+              border-color 0.35s ease, background 0.4s ease;
 }
 .glass-card:hover {
-  box-shadow: 0 20px 60px rgba(112, 40, 245, 0.18);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
   transform: translateY(-4px);
-  border-color: rgba(112, 40, 245, 0.25);
+  border-color: var(--border);
 }
 
 .glass-chip {
-  background: rgba(255, 255, 255, 0.70);
-  border: 1px solid rgba(112, 40, 245, 0.18);
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  transition: background 0.4s ease;
 }
 
 .glass-input {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid rgba(112, 40, 245, 0.2);
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
   color: var(--ink);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.4s ease;
 }
 .glass-input::placeholder { color: var(--ink-muted); opacity: 0.7; }
 .glass-input:focus {
   outline: none;
   border-color: var(--purple);
-  box-shadow: 0 0 0 4px rgba(112, 40, 245, 0.12);
+  box-shadow: 0 0 0 4px rgba(112, 71, 232, 0.12);
 }
 
 /* ── Gradient text ──────────────────────────────────────────── */
 .text-gradient {
-  background: linear-gradient(135deg, #7028F5 0%, #176BFF 45%, #00D9E8 100%);
+  background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 50%, var(--cyan) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .text-gradient-pink {
-  background: linear-gradient(135deg, #7028F5 0%, #F45BDA 100%);
+  background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .text-gradient-full {
-  background: linear-gradient(135deg, #7028F5 0%, #F45BDA 40%, #176BFF 100%);
+  background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 40%, var(--blue) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -120,17 +151,18 @@ body {
 /* ── Gradient borders ───────────────────────────────────────── */
 .gradient-border {
   position: relative;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--card-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-radius: 1.5rem;
+  transition: background 0.4s ease;
 }
 .gradient-border::before {
   content: '';
   position: absolute;
   inset: -1.5px;
   border-radius: inherit;
-  background: linear-gradient(135deg, #7028F5, #F45BDA, #176BFF, #00D9E8);
+  background: linear-gradient(135deg, var(--purple), var(--pink), var(--blue), var(--cyan));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -140,7 +172,7 @@ body {
 
 /* ── Buttons ────────────────────────────────────────────────── */
 .btn-primary {
-  background: linear-gradient(135deg, #7028F5, #176BFF);
+  background: linear-gradient(135deg, var(--purple), var(--blue));
   color: #fff;
   font-weight: 700;
   border-radius: 9999px;
@@ -152,47 +184,52 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.25), transparent);
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
   transform: translateX(-100%) skewX(-20deg);
   transition: transform 0.5s ease;
 }
 .btn-primary:hover::after { transform: translateX(200%) skewX(-20deg); }
-.btn-primary:hover { box-shadow: 0 8px 40px rgba(112,40,245,0.5); transform: translateY(-2px); }
+.btn-primary:hover { box-shadow: 0 8px 40px rgba(112,71,232,0.5); transform: translateY(-2px); }
 
 .btn-outline {
-  background: rgba(255,255,255,0.7);
-  border: 2px solid transparent;
-  background-clip: padding-box;
+  background: var(--chip-bg);
+  border: 2px solid var(--purple);
   color: var(--purple);
   font-weight: 700;
   border-radius: 9999px;
-  position: relative;
   transition: all 0.3s ease;
 }
-.btn-outline::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, #7028F5, #F45BDA);
-  z-index: -1;
-  transition: opacity 0.3s ease;
-}
-.btn-outline:hover { color: white; background: transparent; }
-.btn-outline:hover::before { opacity: 1; }
+.btn-outline:hover { background: var(--purple); color: #fff; transform: translateY(-2px); }
 
 .btn-ghost {
-  background: rgba(112,40,245,0.08);
-  border: 1.5px solid rgba(112,40,245,0.2);
+  background: rgba(112, 71, 232, 0.08);
+  border: 1.5px solid var(--border);
   color: var(--purple);
   font-weight: 700;
   border-radius: 9999px;
   transition: all 0.3s ease;
 }
 .btn-ghost:hover {
-  background: rgba(112,40,245,0.15);
+  background: rgba(112, 71, 232, 0.16);
   border-color: var(--purple);
   transform: translateY(-2px);
+}
+
+/* ── Theme toggle button ────────────────────────────────────── */
+.theme-toggle {
+  width: 2.25rem; height: 2.25rem;
+  border-radius: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--chip-bg);
+  border: 1.5px solid var(--border);
+  color: var(--purple);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.theme-toggle:hover {
+  background: var(--purple);
+  color: #fff;
+  transform: rotate(20deg) scale(1.08);
 }
 
 /* ── Ambient glow orbs ──────────────────────────────────────── */
@@ -206,8 +243,7 @@ body {
 /* ── Typewriter caret ───────────────────────────────────────── */
 .type-caret {
   display: inline-block;
-  width: 2.5px;
-  height: 1em;
+  width: 2.5px; height: 1em;
   margin-left: 2px;
   vertical-align: -0.12em;
   background: var(--purple);
@@ -219,18 +255,18 @@ body {
 /* ── Section divider ────────────────────────────────────────── */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(112,40,245,0.25) 30%, rgba(0,217,232,0.2) 70%, transparent);
+  background: linear-gradient(90deg, transparent, var(--divider) 40%, var(--divider) 60%, transparent);
 }
 
 /* ── Timeline node ──────────────────────────────────────────── */
 .timeline-dot {
-  box-shadow: 0 0 0 4px rgba(245,241,255,1), 0 0 20px rgba(112,40,245,0.4);
+  box-shadow: 0 0 0 4px var(--timeline-ring), 0 0 20px rgba(112, 71, 232, 0.4);
 }
 
 /* ── Skill badge ────────────────────────────────────────────── */
 .skill-badge {
-  background: rgba(255,255,255,0.8);
-  border: 1.5px solid rgba(112,40,245,0.15);
+  background: var(--skill-bg);
+  border: 1.5px solid var(--skill-border);
   color: var(--ink);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -239,29 +275,30 @@ body {
 .skill-badge:hover {
   border-color: var(--purple);
   color: var(--purple);
-  background: rgba(112,40,245,0.07);
+  background: rgba(112, 71, 232, 0.08);
   transform: translateY(-2px) scale(1.04);
 }
 
 /* ── Grid pattern backdrop ──────────────────────────────────── */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(112,40,245,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(112,40,245,0.04) 1px, transparent 1px);
+    linear-gradient(rgba(112, 71, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 71, 232, 0.05) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
 /* ── Tech float card ────────────────────────────────────────── */
 .tech-float-card {
-  background: rgba(255,255,255,0.85);
+  background: var(--card-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1.5px solid rgba(255,255,255,0.95);
-  box-shadow: 0 8px 32px rgba(112,40,245,0.15);
+  border: 1.5px solid var(--card-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   border-radius: 1rem;
 }
 
 /* ── Marquee ────────────────────────────────────────────────── */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .animate-marquee { animation: marquee 32s linear infinite; }
 
 /* ── Scroll cue ─────────────────────────────────────────────── */
@@ -271,9 +308,12 @@ body {
 }
 .scroll-cue { animation: scroll-bounce 2s ease-in-out infinite; }
 
-/* ── Screenshot lightbox close ──────────────────────────────── */
+/* ── Scrollbar hide util ────────────────────────────────────── */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* ── Spin reverse ───────────────────────────────────────────── */
+@keyframes spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 
 /* ── Reduced motion ─────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -283,10 +323,4 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* spin-rev utility (counter-clockwise, used by hero rings) */
-@keyframes spin-rev {
-  from { transform: rotate(360deg); }
-  to   { transform: rotate(0deg); }
 }
