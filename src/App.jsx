@@ -16,6 +16,7 @@ import AnimatedStat          from './components/AnimatedStat';
 import CinematicIntro        from './components/CinematicIntro';
 import ProjectModal          from './components/ProjectModal';
 import ScreenshotGallery     from './components/ScreenshotGallery';
+import DeveloperIllustration from './components/DeveloperIllustration';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -593,18 +594,28 @@ export default function App() {
               </motion.div>
             </motion.div>
 
-            {/* RIGHT — 3D illustration */}
+            {/* RIGHT — 3D Developer Illustration */}
             <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="order-1 lg:order-2">
-              <HeroIllustration isMobile={isMobile} />
+              className="order-1 lg:order-2 flex items-center justify-center">
+              <DeveloperIllustration isMobile={isMobile} />
             </motion.div>
           </div>
 
           {/* Scroll cue */}
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1 text-ink-muted">
-            <span className="text-[9px] font-mono uppercase tracking-[0.35em]">Scroll</span>
+            <span className="text-[9px] font-mono uppercase tracking-[0.35em]">Scroll Down</span>
             <ChevronDown className="w-4 h-4 scroll-cue" style={{ color: '#7028F5' }} />
+          </div>
+
+          {/* Wave bottom */}
+          <div className="absolute bottom-0 left-0 right-0 overflow-hidden pointer-events-none" style={{ height: '80px' }}>
+            <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ width: '100%', height: '100%' }}>
+              <path d="M0,40 C200,80 400,0 720,40 C1040,80 1240,0 1440,40 L1440,80 L0,80 Z" fill="rgba(112,40,245,0.08)" />
+              <path d="M0,55 C240,20 480,70 720,55 C960,40 1200,70 1440,55 L1440,80 L0,80 Z" fill="rgba(23,107,255,0.07)" />
+              <path d="M0,65 C300,45 600,80 900,65 C1100,55 1300,75 1440,65 L1440,80 L0,80 Z" fill="rgba(0,217,232,0.06)" />
+              <path d="M0,72 C360,60 720,80 1080,72 C1200,68 1350,76 1440,72 L1440,80 L0,80 Z" fill="rgba(244,91,218,0.05)" />
+            </svg>
           </div>
         </section>
 
