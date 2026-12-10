@@ -49,13 +49,13 @@ export default function ProjectModal({ project, onClose }) {
           animate={{ scale: 1, y: 0, opacity: 1 }}
           exit={{ scale: 0.96, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className={`relative w-full max-w-5xl rounded-3xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto shadow-2xl ${
-            isAthirai
-              ? 'glass-emerald text-white'
-              : isAgaram
-              ? 'glass-agaram text-white'
-              : 'glass-card text-white'
-          }`}
+          className={`relative w-full max-w-5xl rounded-3xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto shadow-2xl`}
+          style={isAthirai
+            ? { background:'linear-gradient(135deg,#04241a,#073828)', border:'1px solid rgba(212,175,55,0.5)', color:'#fff' }
+            : isAgaram
+            ? { background:'linear-gradient(135deg,#031f1b,#063733)', border:'1px solid rgba(16,185,129,0.5)', color:'#fff' }
+            : { background:'rgba(255,255,255,0.95)', border:'1px solid rgba(112,40,245,0.2)', color:'#111638', backdropFilter:'blur(20px)' }
+          }
         >
           <button
             type="button"
