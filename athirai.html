@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ATHIRAI — Timeless Jewels | Cinematic 3D Mobile Showcase</title>
+  <meta name="description" content="Cinematic 3D Mobile Application Showcase for ATHIRAI Timeless Jewels — Luxury Indian Jewellery Mobile App developed by Aarthi Karthikeyan." />
+
+  <!-- Google Fonts: Cinzel (Palace Heritage Display) + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Pinned CDN Libraries: React 18, ReactDOM 18, Three.js r128, GSAP 3.12.5 + ScrollTrigger, Framer Motion 10 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --emerald-void: #02120d;
+      --emerald-deep: #052218;
+      --emerald-glass: rgba(4, 28, 20, 0.68);
+      --gold-antique: #d4af37;
+      --gold-light: #f6e29c;
+      --gold-border: rgba(212, 175, 55, 0.32);
+      --text-ivory: #fbf8f1;
+      --text-muted: #a7bcae;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--emerald-void);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 35%, #072c20 0%, #02120d 72%);
+      color: var(--text-ivory);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 3D Canvas */
+    #athirai-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      display: block;
+    }
+
+    .palace-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 40%, rgba(1, 10, 7, 0.84) 100%);
+    }
+
+    /* Palace Intro Curtain */
+    .palace-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #02110c;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .palace-curtain.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .crest-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-antique);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.32), inset 0 0 20px rgba(16, 185, 129, 0.25);
+      animation: pulseCrest 2.2s ease-in-out infinite;
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    @keyframes pulseCrest {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(212, 175, 55, 0.25); }
+      50% { transform: scale(1.06); box-shadow: 0 0 46px rgba(212, 175, 55, 0.52); }
+    }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .glass-pill {
+      background: var(--emerald-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-border);
+      color: var(--text-ivory);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .glass-pill:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
+      color: var(--gold-light);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--gold-light);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Scroll Story Sections */
+    .story-flow {
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .scene-block {
+      min-height: 110vh;
+      padding: 110px 7vw 80px;
+      display: flex;
+      align-items: center;
+    }
+
+    .scene-card {
+      pointer-events: auto;
+      max-width: 470px;
+      background: var(--emerald-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(246, 226, 156, 0.16);
+    }
+
+    .scene-card.right {
+      margin-left: auto;
+    }
+
+    .scene-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-antique);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scene-eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--gold-antique);
+    }
+
+    .scene-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold-light) 60%, var(--gold-antique) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .scene-copy {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .feature-list li {
+      font-size: 13px;
+      color: var(--text-ivory);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-antique);
+      box-shadow: 0 0 10px var(--gold-antique);
+      flex-shrink: 0;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tech-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      color: var(--gold-light);
+    }
+
+    .gold-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f3d678 0%, #d4af37 55%, #b58c22 100%);
+      color: #03150e;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.48);
+    }
+
+    /* Bottom Interactive Screen Dock */
+    .screen-dock {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(3, 22, 15, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .dock-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(16, 185, 129, 0.2));
+      border-color: var(--gold-antique);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .dock-btn:hover:not(.active) {
+      color: var(--text-ivory);
+    }
+
+    /* Fullscreen Preview Modal */
+    .fullscreen-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 14, 10, 0.92);
+      backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .fullscreen-frame {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      max-width: 960px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .fullscreen-phone-shell {
+      width: min(320px, 78vw);
+      aspect-ratio: 9 / 19.5;
+      border-radius: 38px;
+      padding: 10px;
+      background: linear-gradient(145deg, #f3d678, #8c6b16);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 44px rgba(212, 175, 55, 0.25);
+    }
+
+    .fullscreen-phone-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 30px;
+      display: block;
+    }
+
+    /* Mobile Optimizations */
+    @media (max-width: 900px) {
+      .top-bar {
+        padding: 14px 16px;
+      }
+      .scene-block {
+        align-items: flex-end;
+        padding: 90px 16px 100px;
+      }
+      .scene-card {
+        max-width: 100%;
+        padding: 22px;
+      }
+      .screen-dock {
+        bottom: 14px;
+        max-width: 94vw;
+        overflow-x: auto;
+      }
+      .dock-btn {
+        padding: 8px 12px;
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    (function () {
+      const { useState, useEffect, useRef } = React;
+      const MotionLib = window.Motion || {};
+      const motion = MotionLib.motion || {
+        div: (props) => React.createElement("div", props),
+        section: (props) => React.createElement("section", props)
+      };
+
+      const SCREENS = [
+        {
+          id: "splash",
+          num: "01",
+          label: "Splash",
+          eyebrow: "Scene 01 • Palace Entrance",
+          title: "Where Tradition Meets Tomorrow",
+          subtitle: "Luxury Indian Heritage Welcome",
+          description: "The experience opens inside an emerald-and-gold palace archway. Animated palace doors part to reveal the ATHIRAI chandelier crest, floating golden dust, and the exact original splash screen.",
+          highlights: [
+            "Animated 3D Palace Archway & Opening Doors",
+            "Original ATHIRAI Splash UI Preserved 1:1",
+            "Floating Antique Gold Ambient Particles"
+          ],
+          image: "assets/images/athirai/01-splash.jpg",
+          align: "left"
+        },
+        {
+          id: "login",
+          num: "02",
+          label: "Login",
+          eyebrow: "Scene 02 • Royal Atelier Access",
+          title: "Heritage Authentication",
+          subtitle: "Temple Stone & Gold Glassmorphism",
+          description: "The 3D smartphone smoothly rotates under warm antique gold rim lighting, transitioning into the original ATHIRAI login interface with SSO and Admin Atelier portal access.",
+          highlights: [
+            "Preserves Original Login, SSO & Admin Portal UI",
+            "Smooth 3D Rotation & Warm Gold Rim Lighting",
+            "Interactive Mouse Parallax & Depth Framing"
+          ],
+          image: "assets/images/athirai/02-login.jpg",
+          align: "right"
+        },
+        {
+          id: "dashboard",
+          num: "03",
+          label: "Dashboard",
+          eyebrow: "Scene 03 • Jewellery Home Dashboard",
+          title: "Discover Your Legacy",
+          subtitle: "Live Bullion Rates & Curated Categories",
+          description: "Orbiting 3D gold rings and emerald-cut gems frame the home dashboard, showcasing live 22K/24K/Silver rates, The Timeless Necklace hero banner, and 6 heritage jewellery categories.",
+          highlights: [
+            "Live 22K, 24K Gold & Silver Rate Ticker",
+            "Featured 'The Timeless Necklace' (₹7,23,307) Banner",
+            "Bridal Chokers, Necklaces, Rings, Bangles & Earrings"
+          ],
+          image: "assets/images/athirai/03-dashboard.jpg",
+          align: "left"
+        },
+        {
+          id: "collections",
+          num: "04",
+          label: "Collections",
+          eyebrow: "Scene 04 • Interactive Presentation",
+          title: "Curated for Generations",
+          subtitle: "48 Heritage Pieces • Fullscreen Inspection",
+          description: "Explore the Heritage Collections catalog featuring Temple Blossom, Chola Dynasty Necklace, and Lotus Grace Necklace—complete with BIS Hallmark verification and interactive 3D inspection.",
+          highlights: [
+            "48 Curated BIS Hallmarked Jewellery Pieces",
+            "Interactive Screen Switcher & Fullscreen Preview",
+            "Built with Flutter, Dart, Python Django & Neon DB"
+          ],
+          image: "assets/images/athirai/04-collections.jpg",
+          align: "right"
+        }
+      ];
+
+      const TECH_STACK = [
+        "Flutter & Dart",
+        "Android App",
+        "Python Django",
+        "Neon DB",
+        "Three.js 3D",
+        "React.js",
+        "GSAP ScrollTrigger",
+        "Framer Motion"
+      ];
+
+      function AthiraiShowcase() {
+        const canvasRef = useRef(null);
+        const [activeIndex, setActiveIndex] = useState(0);
+        const [loaded, setLoaded] = useState(false);
+        const [fullscreenOpen, setFullscreenOpen] = useState(false);
+        const activeIndexRef = useRef(0);
+        const targetScreenSwitchRef = useRef(null);
+
+        useEffect(() => {
+          activeIndexRef.current = activeIndex;
+          if (targetScreenSwitchRef.current) {
+            targetScreenSwitchRef.current(activeIndex);
+          }
+        }, [activeIndex]);
+
+        useEffect(() => {
+          const timer = setTimeout(() => setLoaded(true), 950);
+          return () => clearTimeout(timer);
+        }, []);
+
+        useEffect(() => {
+          const canvas = canvasRef.current;
+          if (!canvas || typeof THREE === "undefined") return;
+
+          const isMobile = window.innerWidth < 768;
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x02120d, 0.042);
+
+          const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+          camera.position.set(0, 0.3, isMobile ? 8.2 : 6.6);
+
+          const renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: !isMobile,
+            alpha: true,
+            powerPreference: "high-performance"
+          });
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+          // Luxury Emerald & Antique Gold Lighting
+          const ambient = new THREE.AmbientLight(0xd9f2e6, 0.65);
+          scene.add(ambient);
+
+          const goldKeyLight = new THREE.DirectionalLight(0xf6d878, 2.2);
+          goldKeyLight.position.set(4, 5, 6);
+          scene.add(goldKeyLight);
+
+          const emeraldRimLight = new THREE.PointLight(0x10b981, 2.8, 24);
+          emeraldRimLight.position.set(-4, -1, 3);
+          scene.add(emeraldRimLight);
+
+          const backGoldLight = new THREE.PointLight(0xd4af37, 2.0, 20);
+          backGoldLight.position.set(0, 2, -4);
+          scene.add(backGoldLight);
+
+          // 1. Palace Architectural Arch & Opening Doors
+          const palaceGroup = new THREE.Group();
+          palaceGroup.position.set(0, 0, -2.8);
+          scene.add(palaceGroup);
+
+          const goldMat = new THREE.MeshStandardMaterial({
+            color: 0xd4af37,
+            metalness: 0.85,
+            roughness: 0.22,
+            emissive: 0x3b2a06,
+            emissiveIntensity: 0.35
+          });
+
+          const emeraldStoneMat = new THREE.MeshStandardMaterial({
+            color: 0x052e20,
+            metalness: 0.35,
+            roughness: 0.55
+          });
+
+          // Left & Right Palace Pillars
+          const pillarGeo = new THREE.CylinderGeometry(0.24, 0.3, 6.2, 16);
+          const leftPillar = new THREE.Mesh(pillarGeo, emeraldStoneMat);
+          leftPillar.position.set(-2.6, 0, 0);
+          const rightPillar = new THREE.Mesh(pillarGeo, emeraldStoneMat);
+          rightPillar.position.set(2.6, 0, 0);
+          palaceGroup.add(leftPillar, rightPillar);
+
+          // Ornate Gold Arch Crown
+          const archGeo = new THREE.TorusGeometry(2.6, 0.08, 12, 48, Math.PI);
+          const archCrown = new THREE.Mesh(archGeo, goldMat);
+          archCrown.position.set(0, 1.4, 0);
+          palaceGroup.add(archCrown);
+
+          // Animated Palace Doors (Left & Right Pivots)
+          const leftDoorPivot = new THREE.Group();
+          leftDoorPivot.position.set(-2.35, 0, 0.1);
+          const rightDoorPivot = new THREE.Group();
+          rightDoorPivot.position.set(2.35, 0, 0.1);
+
+          const doorGeo = new THREE.BoxGeometry(2.3, 5.2, 0.1);
+          const doorMat = new THREE.MeshStandardMaterial({
+            color: 0x063525,
+            metalness: 0.55,
+            roughness: 0.35
+          });
+
+          const leftDoorMesh = new THREE.Mesh(doorGeo, doorMat);
+          leftDoorMesh.position.set(1.15, 0, 0);
+          const rightDoorMesh = new THREE.Mesh(doorGeo, doorMat);
+          rightDoorMesh.position.set(-1.15, 0, 0);
+
+          // Gold trim on doors
+          const trimGeo = new THREE.BoxGeometry(2.1, 4.9, 0.12);
+          const trimWireMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true, transparent: true, opacity: 0.45 });
+          leftDoorMesh.add(new THREE.Mesh(trimGeo, trimWireMat));
+          rightDoorMesh.add(new THREE.Mesh(trimGeo, trimWireMat));
+
+          leftDoorPivot.add(leftDoorMesh);
+          rightDoorPivot.add(rightDoorMesh);
+          palaceGroup.add(leftDoorPivot, rightDoorPivot);
+
+          // 2. Realistic 3D Smartphone Mockup with Exact Uploaded Screenshots
+          const phoneGroup = new THREE.Group();
+          scene.add(phoneGroup);
+
+          // Metallic Antique Gold Phone Body
+          const bodyGeo = new THREE.BoxGeometry(2.12, 4.38, 0.16);
+          const bodyMesh = new THREE.Mesh(bodyGeo, goldMat);
+          phoneGroup.add(bodyMesh);
+
+          // Inner Dark Bezel
+          const bezelGeo = new THREE.BoxGeometry(2.0, 4.24, 0.17);
+          const bezelMat = new THREE.MeshStandardMaterial({ color: 0x090b0a, roughness: 0.25, metalness: 0.6 });
+          phoneGroup.add(new THREE.Mesh(bezelGeo, bezelMat));
+
+          // Load all 4 original screenshots cleanly
+          const loader = new THREE.TextureLoader();
+          const textures = SCREENS.map((scr) => {
+            const tex = loader.load(scr.image);
+            tex.minFilter = THREE.LinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+            tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            return tex;
+          });
+
+          const screenGeo = new THREE.PlaneGeometry(1.9, 4.12);
+          const screenMat = new THREE.MeshBasicMaterial({ map: textures[0] });
+          const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+          screenMesh.position.z = 0.092;
+          phoneGroup.add(screenMesh);
+
+          targetScreenSwitchRef.current = (idx) => {
+            if (textures[idx]) {
+              screenMat.map = textures[idx];
+              screenMat.needsUpdate = true;
+            }
+          };
+
+          // 3. Floating Jewellery Elements (Gold Bangles & Emerald Gems)
+          const jewelleryGroup = new THREE.Group();
+          scene.add(jewelleryGroup);
+
+          const ringGeo = new THREE.TorusGeometry(0.32, 0.055, 16, 36);
+          const gemGeo = new THREE.OctahedronGeometry(0.24, 0);
+          const emeraldGemMat = new THREE.MeshStandardMaterial({
+            color: 0x10b981,
+            emissive: 0x047857,
+            emissiveIntensity: 0.5,
+            metalness: 0.3,
+            roughness: 0.1
+          });
+
+          const floatingJewels = [];
+          const jewelCoords = [
+            [-2.3, 1.3, 0.4],
+            [2.4, 1.1, 0.2],
+            [-2.1, -1.2, 0.6],
+            [2.2, -1.4, 0.5],
+            [0.2, 2.6, -0.4]
+          ];
+
+          jewelCoords.forEach((pos, idx) => {
+            const mesh = new THREE.Mesh(idx % 2 === 0 ? ringGeo : gemGeo, idx % 2 === 0 ? goldMat : emeraldGemMat);
+            mesh.position.set(pos[0], pos[1], pos[2]);
+            mesh.userData = { baseY: pos[1], speed: 0.8 + idx * 0.2 };
+            jewelleryGroup.add(mesh);
+            floatingJewels.push(mesh);
+          });
+
+          // 4. Floating Golden Dust Particles
+          const pCount = isMobile ? 280 : 750;
+          const pPos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 14;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+          const pMat = new THREE.PointsMaterial({
+            color: 0xf6e29c,
+            size: isMobile ? 0.055 : 0.042,
+            transparent: true,
+            opacity: 0.78,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          const goldParticles = new THREE.Points(pGeo, pMat);
+          scene.add(goldParticles);
+
+          // Mouse Parallax
+          const mouse = { x: 0, y: 0 };
+          const onMouseMove = (e) => {
+            mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+          };
+          if (!isMobile) window.addEventListener("mousemove", onMouseMove);
+
+          // GSAP ScrollTrigger Integration
+          if (!reducedMotion && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Palace Doors Open Animation on Load + Scroll
+            gsap.to(leftDoorPivot.rotation, { y: -1.35, duration: 2.0, delay: 0.6, ease: "power3.out" });
+            gsap.to(rightDoorPivot.rotation, { y: 1.35, duration: 2.0, delay: 0.6, ease: "power3.out" });
+
+            document.querySelectorAll(".scene-block").forEach((sec, idx) => {
+              ScrollTrigger.create({
+                trigger: sec,
+                start: "top center",
+                end: "bottom center",
+                onEnter: () => setActiveIndex(idx),
+                onEnterBack: () => setActiveIndex(idx)
+              });
+            });
+          }
+
+          // Animation Loop
+          const clock = new THREE.Clock();
+          let animId;
+
+          function animate() {
+            animId = requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            const idx = activeIndexRef.current;
+
+            // Target phone position/rotation based on current scene card alignment
+            const targetX = isMobile ? 0 : (SCREENS[idx].align === "left" ? 1.55 : -1.55);
+            const targetRotY = (SCREENS[idx].align === "left" ? -0.24 : 0.24) + mouse.x * 0.22;
+            const targetRotX = mouse.y * 0.14;
+
+            phoneGroup.position.x += (targetX - phoneGroup.position.x) * 0.07;
+            phoneGroup.position.y = Math.sin(t * 1.4) * 0.08 + (isMobile ? 0.55 : 0);
+            phoneGroup.rotation.y += (targetRotY - phoneGroup.rotation.y) * 0.07;
+            phoneGroup.rotation.x += (targetRotX - phoneGroup.rotation.x) * 0.07;
+
+            // Jewellery elements visible & orbiting especially in Dashboard/Collections
+            const jewelScaleTarget = idx >= 2 ? 1.0 : 0.55;
+            jewelleryGroup.scale.lerp(new THREE.Vector3(jewelScaleTarget, jewelScaleTarget, jewelScaleTarget), 0.06);
+            jewelleryGroup.position.x = phoneGroup.position.x;
+
+            floatingJewels.forEach((j, i) => {
+              j.rotation.y += 0.012 * j.userData.speed;
+              j.rotation.x += 0.008 * j.userData.speed;
+              j.position.y = j.userData.baseY + Math.sin(t * j.userData.speed + i) * 0.18;
+            });
+
+            goldParticles.rotation.y = t * 0.04;
+            goldParticles.position.y = Math.sin(t * 0.3) * 0.2;
+
+            renderer.render(scene, camera);
+          }
+
+          animate();
+
+          const onResize = () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          };
+          window.addEventListener("resize", onResize);
+
+          return () => {
+            cancelAnimationFrame(animId);
+            window.removeEventListener("resize", onResize);
+            window.removeEventListener("mousemove", onMouseMove);
+            renderer.dispose();
+          };
+        }, []);
+
+        const jumpToScene = (idx) => {
+          setActiveIndex(idx);
+          const el = document.getElementById(`scene-${idx}`);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        };
+
+        return React.createElement(
+          React.Fragment,
+          null,
+          /* Palace Intro Curtain */
+          React.createElement(
+            "div",
+            { className: `palace-curtain ${loaded ? "done" : ""}` },
+            React.createElement("div", { className: "crest-ring" }, "A"),
+            React.createElement(
+              "div",
+              {
+                style: {
+                  fontFamily: "var(--font-display)",
+                  letterSpacing: "0.3em",
+                  color: "var(--gold-light)",
+                  marginTop: "20px",
+                  fontSize: "15px"
+                }
+              },
+              "ATHIRAI • TIMELESS JEWELS"
+            ),
+            React.createElement(
+              "div",
+              {
+                style: {
+                  fontFamily: "var(--font-mono)",
+                  color: "var(--text-muted)",
+                  marginTop: "8px",
+                  fontSize: "11px",
+                  letterSpacing: "0.18em"
+                }
+              },
+              "OPENING PALACE DOORS..."
+            )
+          ),
+
+          /* 3D Canvas & Vignette */
+          React.createElement("canvas", { id: "athirai-3d-canvas", ref: canvasRef }),
+          React.createElement("div", { className: "palace-vignette" }),
+
+          /* Top Navigation Bar */
+          React.createElement(
+            "header",
+            { className: "top-bar" },
+            React.createElement(
+              "div",
+              { className: "brand-mark" },
+              React.createElement("a", { href: "index.html", className: "glass-pill" }, "← 4D Portfolio"),
+              React.createElement(
+                "div",
+                null,
+                React.createElement("div", { className: "brand-title" }, "ATHIRAI"),
+                React.createElement("div", { className: "brand-sub" }, "Timeless Jewels")
+              )
+            ),
+            React.createElement(
+              "button",
+              {
+                type: "button",
+                className: "glass-pill",
+                onClick: () => setFullscreenOpen(true)
+              },
+              "Fullscreen Preview"
+            )
+          ),
+
+          /* Scrollable Story Chapters */
+          React.createElement(
+            "main",
+            { className: "story-flow" },
+            SCREENS.map((scr, idx) =>
+              React.createElement(
+                "section",
+                { id: `scene-${idx}`, key: scr.id, className: "scene-block" },
+                React.createElement(
+                  motion.div,
+                  {
+                    className: `scene-card ${scr.align === "right" ? "right" : ""}`,
+                    initial: { opacity: 0, y: 24 },
+                    whileInView: { opacity: 1, y: 0 },
+                    viewport: { once: false, amount: 0.3 },
+                    transition: { duration: 0.6 }
+                  },
+                  React.createElement("div", { className: "scene-eyebrow" }, scr.eyebrow),
+                  React.createElement("h2", { className: "scene-heading" }, scr.title),
+                  React.createElement("p", { className: "scene-copy" }, scr.description),
+                  React.createElement(
+                    "ul",
+                    { className: "feature-list" },
+                    scr.highlights.map((item) =>
+                      React.createElement(
+                        "li",
+                        { key: item },
+                        React.createElement("span", { className: "feature-dot" }),
+                        React.createElement("span", null, item)
+                      )
+                    )
+                  ),
+                  idx === 3 &&
+                    React.createElement(
+                      "div",
+                      { className: "tech-row", style: { marginBottom: "22px" } },
+                      TECH_STACK.map((tech) =>
+                        React.createElement("span", { key: tech, className: "tech-chip" }, tech)
+                      )
+                    ),
+                  React.createElement(
+                    "div",
+                    { style: { display: "flex", gap: "12px", flexWrap: "wrap" } },
+                    React.createElement(
+                      "button",
+                      {
+                        type: "button",
+                        className: "gold-btn",
+                        onClick: () => setFullscreenOpen(true)
+                      },
+                      "Inspect Original UI →"
+                    ),
+                    idx < SCREENS.length - 1 &&
+                      React.createElement(
+                        "button",
+                        {
+                          type: "button",
+                          className: "glass-pill",
+                          onClick: () => jumpToScene(idx + 1)
+                        },
+                        `Next: ${SCREENS[idx + 1].label}`
+                      )
+                  )
+                )
+              )
+            )
+          ),
+
+          /* Bottom Interactive Screen Navigator */
+          React.createElement(
+            "nav",
+            { className: "screen-dock", "aria-label": "Screen Navigation" },
+            SCREENS.map((scr, idx) =>
+              React.createElement(
+                "button",
+                {
+                  key: scr.id,
+                  type: "button",
+                  className: `dock-btn ${activeIndex === idx ? "active" : ""}`,
+                  onClick: () => jumpToScene(idx)
+                },
+                `${scr.num} ${scr.label}`
+              )
+            )
+          ),
+
+          /* Fullscreen Project Preview Modal */
+          fullscreenOpen &&
+            React.createElement(
+              "div",
+              {
+                className: "fullscreen-modal",
+                onClick: (e) => {
+                  if (e.target.classList.contains("fullscreen-modal")) setFullscreenOpen(false);
+                }
+              },
+              React.createElement(
+                "button",
+                {
+                  type: "button",
+                  className: "glass-pill",
+                  style: { position: "absolute", top: "22px", right: "24px" },
+                  onClick: () => setFullscreenOpen(false)
+                },
+                "Close ✕"
+              ),
+              React.createElement(
+                "div",
+                { className: "fullscreen-frame" },
+                React.createElement(
+                  "div",
+                  { className: "fullscreen-phone-shell" },
+                  React.createElement("img", {
+                    src: SCREENS[activeIndex].image,
+                    alt: SCREENS[activeIndex].title
+                  })
+                ),
+                React.createElement(
+                  "div",
+                  { className: "scene-card", style: { margin: 0 } },
+                  React.createElement("div", { className: "scene-eyebrow" }, SCREENS[activeIndex].eyebrow),
+                  React.createElement("h3", { className: "scene-heading" }, SCREENS[activeIndex].title),
+                  React.createElement("p", { className: "scene-copy" }, SCREENS[activeIndex].description),
+                  React.createElement(
+                    "div",
+                    { className: "tech-row", style: { marginBottom: "20px" } },
+                    SCREENS.map((s, i) =>
+                      React.createElement(
+                        "button",
+                        {
+                          key: s.id,
+                          type: "button",
+                          className: `dock-btn ${activeIndex === i ? "active" : ""}`,
+                          style: { border: "1px solid var(--gold-border)" },
+                          onClick: () => setActiveIndex(i)
+                        },
+                        `${s.num} ${s.label}`
+                      )
+                    )
+                  ),
+                  React.createElement(
+                    "div",
+                    { className: "tech-row" },
+                    TECH_STACK.map((t) =>
+                      React.createElement("span", { key: t, className: "tech-chip" }, t)
+                    )
+                  )
+                )
+              )
+            )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(AthiraiShowcase));
+    })();
+  </script>
+</body>
+</html>

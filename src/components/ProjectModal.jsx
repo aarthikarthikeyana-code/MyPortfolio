@@ -1,0 +1,216 @@
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Play, Pause, Layers, CheckCircle2, Smartphone, Monitor } from 'lucide-react';
+
+export default function ProjectModal({ project, onClose }) {
+  const [screenIdx, setScreenIdx] = useState(0);
+  const [autoPlaySeq, setAutoPlaySeq] = useState(true);
+
+  useEffect(() => {
+    setScreenIdx(0);
+    setAutoPlaySeq(true);
+  }, [project]);
+
+  useEffect(() => {
+    if (!project || !autoPlaySeq || !project.screenshots || project.screenshots.length <= 1) return;
+    const id = setInterval(() => {
+      setScreenIdx((prev) => (prev + 1) % project.screenshots.length);
+    }, 2800);
+    return () => clearInterval(id);
+  }, [project, autoPlaySeq]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  if (!project) return null;
+
+  const isAthirai = project.id === 'athirai';
+  const isAgaram = project.id === 'agaram';
+  const hasScreenshots = project.screenshots && project.screenshots.length > 0;
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
+        className="fixed inset-0 z-[85] bg-black/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      >
+        <motion.div
+          initial={{ scale: 0.94, y: 18, opacity: 0 }}
+          animate={{ scale: 1, y: 0, opacity: 1 }}
+          exit={{ scale: 0.96, opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className={`relative w-full max-w-5xl rounded-3xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto shadow-2xl ${
+            isAthirai
+              ? 'glass-emerald text-white'
+              : isAgaram
+              ? 'glass-agaram text-white'
+              : 'glass-card text-white'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close project preview"
+            className={`absolute top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center transition-colors bg-white/10 text-white hover:bg-white/20`}
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left: Original Media / Video / Animated Screen Sequence */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              {project.video ? (
+                <video
+                  src={project.video}
+                  controls
+                  autoPlay
+                  loop
+                  playsInline
+                  className="w-full max-h-[440px] rounded-2xl border border-purple-200 shadow-xl bg-black"
+                />
+              ) : hasScreenshots ? (
+                <div className="flex flex-col items-center gap-3 w-full">
+                  <div
+                    className={`relative w-[220px] sm:w-[240px] aspect-[9/19.5] rounded-[34px] p-2 shadow-2xl ${
+                      isAthirai
+                        ? 'bg-gradient-to-br from-[#f3d678] via-[#d4af37] to-[#7c5d12]'
+                        : 'bg-gradient-to-br from-slate-700 to-slate-900'
+                    }`}
+                  >
+                    <div className="w-full h-full rounded-[28px] overflow-hidden bg-black">
+                      <img
+                        src={project.screenshots[screenIdx].src}
+                        alt={`${project.title} - ${project.screenshots[screenIdx].label}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {project.screenshots.map((scr, idx) => (
+                      <button
+                        key={scr.label}
+                        type="button"
+                        onClick={() => {
+                          setAutoPlaySeq(false);
+                          setScreenIdx(idx);
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-mono transition-all ${
+                          screenIdx === idx
+                            ? 'bg-[#d4af37] text-[#03150e] font-bold'
+                            : 'bg-white/10 text-slate-200 border border-white/20 hover:border-white/50'
+                        }`}
+                      >
+                        {scr.label}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setAutoPlaySeq((v) => !v)}
+                      className="p-1.5 rounded-full bg-white/10 text-white hover:bg-white/20"
+                      title={autoPlaySeq ? 'Pause Sequence' : 'Play Sequence'}
+                    >
+                      {autoPlaySeq ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className={`w-full aspect-[4/3] rounded-2xl flex flex-col items-center justify-center p-6 text-center gap-3 ${
+                    isAgaram
+                      ? 'bg-[#021a16] border border-emerald-400/30'
+                      : 'bg-[#F7F5FF] border border-purple-200'
+                  }`}
+                >
+                  {project.device === 'laptop' ? (
+                    <Monitor className="w-12 h-12 text-primary" />
+                  ) : (
+                    <Smartphone className={`w-12 h-12 ${isAgaram ? 'text-cyan-400' : 'text-primary'}`} />
+                  )}
+                  <p className="font-display text-lg font-bold">{project.title}</p>
+                  <p className={`text-xs font-mono ${isAgaram ? 'text-emerald-200' : 'text-muted'}`}>
+                    {project.subtitle}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Right: Project Details */}
+            <div className="lg:col-span-7 space-y-5">
+              <div
+                className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest ${
+                  isAthirai
+                    ? 'bg-[#d4af37]/15 text-[#f6e29c] border border-[#d4af37]/40'
+                    : isAgaram
+                    ? 'bg-cyan-400/15 text-cyan-300 border border-cyan-400/40'
+                    : 'bg-primary/15 text-neon border border-primary/40'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>{project.subtitle}</span>
+              </div>
+
+              <h3
+                className={`text-3xl sm:text-4xl font-extrabold ${
+                  isAthirai ? 'font-heritage text-[#f6e29c]' : 'font-display'
+                }`}
+              >
+                {project.title}
+              </h3>
+
+              <p
+                className={`text-sm sm:text-base leading-relaxed ${
+                  isAthirai || isAgaram ? 'text-slate-200' : 'text-muted'
+                }`}
+              >
+                {project.description}
+              </p>
+
+              <div className="space-y-2 pt-1">
+                {project.highlights.map((hl) => (
+                  <div key={hl} className="flex items-center gap-2.5 text-sm">
+                    <CheckCircle2
+                      className="w-4 h-4 flex-shrink-0"
+                      style={{ color: project.accent }}
+                    />
+                    <span>{hl}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <p className="font-mono text-xs uppercase tracking-widest opacity-70 mb-2.5">
+                  Technology Stack
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono ${
+                        isAthirai || isAgaram
+                          ? 'bg-white/10 text-white border border-white/20'
+                          : 'bg-primary/15 text-white border border-primary/35 font-semibold'
+                      }`}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}

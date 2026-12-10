@@ -1,4 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+dist-ssr/
+
+# Vite
+*.local
+.vite/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor directories and files
 .DS_Store
 Thumbs.db
 *.tmp
+.idea/
+.vscode/settings.json
 
+# Vercel
+.vercel/
