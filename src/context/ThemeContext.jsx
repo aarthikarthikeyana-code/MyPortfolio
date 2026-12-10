@@ -1,31 +1,29 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-const ThemeContext = createContext({ dark: false, toggle: () => {} });
+const ThemeContext = createContext({ light: false, toggle: () => {} });
 
 export function ThemeProvider({ children }) {
-  const [dark, setDark] = useState(() => {
+  const [light, setLight] = useState(() => {
     if (typeof window === 'undefined') return false;
-    // 1. Respect saved preference
     const saved = localStorage.getItem('theme');
-    if (saved) return saved === 'dark';
-    // 2. Fall back to system preference
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved) return saved === 'light';
+    // Dark is the flagship mode — only flip to light if explicitly preferred
+    return window.matchMedia('(prefers-color-scheme: light)').matches;
   });
 
   useEffect(() => {
-    // Apply / remove the class BEFORE first paint to prevent flash
-    if (dark) {
-      document.documentElement.classList.add('dark');
+    if (light) {
+      document.documentElement.classList.add('light');
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove('light');
     }
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-  }, [dark]);
+    localStorage.setItem('theme', light ? 'light' : 'dark');
+  }, [light]);
 
-  const toggle = () => setDark(v => !v);
+  const toggle = () => setLight(v => !v);
 
   return (
-    <ThemeContext.Provider value={{ dark, toggle }}>
+    <ThemeContext.Provider value={{ light, toggle }}>
       {children}
     </ThemeContext.Provider>
   );

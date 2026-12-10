@@ -1,11 +1,10 @@
-// Apply saved theme BEFORE React renders to eliminate any flash
+// Apply saved theme BEFORE React renders — no flash
 (function () {
   try {
     const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (saved === 'dark' || (!saved && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    }
+    if (saved === 'light') document.documentElement.classList.add('light');
+    else if (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)
+      document.documentElement.classList.add('light');
   } catch {}
 })();
 

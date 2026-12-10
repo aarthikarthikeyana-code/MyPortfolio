@@ -5,55 +5,46 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ── Emerald Luxury Light ──────────────────────────────
-        canvas:   '#F4F9F6',
-        surface:  '#FFFFFF',
-        primary:  '#087F5B',
-        accent:   '#10B981',
-        ink:      '#142D26',
-        'ink-muted': '#3D6B5A',
-        secondary: '#E4F3EB',
-        // ── Emerald Luxury Dark ───────────────────────────────
-        'dark-canvas':   '#071C19',
-        'dark-surface':  '#102B25',
-        'dark-primary':  '#10B981',
-        'dark-accent':   '#6EE7B7',
-        'dark-ink':      '#F1F8F4',
-        'dark-muted':    '#7EC8A8',
-        'dark-secondary':'#183B31',
-        // ── Legacy (keep old three/ files compiling) ─────────
-        void:    '#071C19',
-        panel:   '#102B25',
-        neon:    '#6EE7B7',
-        muted:   '#7EC8A8',
+        bg:      '#09090B',
+        surface: '#18181B',
+        s2:      '#27272A',
+        violet:  '#7C3AED',
+        violet2: '#8B5CF6',
+        neon:    '#06B6D4',
+        neon2:   '#22D3EE',
+        rose:    '#F43F5E',
+        amber:   '#F59E0B',
+        em:      '#10B981',
+        ink:     '#FAFAFA',
+        ink2:    '#E4E4E7',
+        muted:   '#71717A',
+        // legacy
+        primary: '#7C3AED',
+        void:    '#09090B',
+        panel:   '#18181B',
+        neonold: '#06B6D4',
+        mutedold:'#71717A',
       },
       fontFamily: {
         display: ['"Outfit"',          'system-ui', 'sans-serif'],
         sans:    ['"Plus Jakarta Sans"','system-ui', 'sans-serif'],
         mono:    ['"JetBrains Mono"',  'monospace'],
       },
-      boxShadow: {
-        'glow-em':   '0 0 40px -8px rgba(8,127,91,0.45)',
-        'glow-mint': '0 0 40px -8px rgba(16,185,129,0.4)',
-        glowPrimary: '0 0 32px -6px rgba(8,127,91,0.55)',
-        glowNeon:    '0 0 32px -6px rgba(16,185,129,0.45)',
-        'card-em':   '0 8px 40px rgba(8,127,91,0.10)',
-      },
       animation: {
-        'float':      'float 6s ease-in-out infinite',
-        'float-slow': 'float 8s ease-in-out infinite',
-        'spin-slow':  'spin 14s linear infinite',
-        'spin-rev':   'spin-rev 10s linear infinite',
-        'marquee':    'marquee 32s linear infinite',
+        'spin-slow': 'spin 18s linear infinite',
+        'spin-rev':  'spin-rev 12s linear infinite',
+        'float':     'float 5s ease-in-out infinite',
+        'float-s':   'float 7s ease-in-out infinite',
+        'marquee':   'marquee 28s linear infinite',
       },
       keyframes: {
-        float: {
-          '0%,100%': { transform: 'translateY(0px)' },
-          '50%':     { transform: 'translateY(-16px)' },
-        },
         'spin-rev': {
           from: { transform: 'rotate(360deg)' },
           to:   { transform: 'rotate(0deg)' },
+        },
+        float: {
+          '0%,100%': { transform: 'translateY(0)' },
+          '50%':     { transform: 'translateY(-12px)' },
         },
         marquee: {
           from: { transform: 'translateX(0)' },
