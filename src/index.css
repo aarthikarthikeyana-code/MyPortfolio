@@ -3,23 +3,23 @@
 @tailwind utilities;
 
 /* ================================================================
-   APPLE-INSPIRED WHITE 3D INTERACTIVE DESIGN SYSTEM
-   Ground: Pure White (#FFFFFF) & Soft Off-White (#F8FAFC)
-   Accents: Electric Blue (#2563EB), Soft Violet (#7C3AED), Cyan (#06B6D4)
+   AURORA PRISM — PEARL WHITE + IRIDESCENT GLASSMORPHISM
+   Background: #FAFAFF | Primary Ink: #20243A
+   Accents: Electric Lavender (#A78BFA), Aqua Cyan (#55DDE0),
+            Soft Coral (#FF9B9B), Iris Blue (#6875F5)
    ================================================================ */
 
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --bg-soft: #f8fafc;
-  --bg-subtle: #f1f5f9;
+  --bg: #fafaff;
   --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --blue: #2563eb;
-  --violet: #7c3aed;
-  --cyan: #06b6d4;
+  --ink: #20243a;
+  --muted: #525870;
+  --lavender: #a78bfa;
+  --cyan: #55dde0;
+  --coral: #ff9b9b;
+  --iris: #6875f5;
+  --border: rgba(104, 117, 245, 0.14);
   --font-head: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -48,27 +48,26 @@ h1, h2, h3, h4, .font-display {
   font-family: var(--font-mono);
 }
 
-/* Subtle dot-grid background for 3D depth */
-.bg-white-grid {
-  background-image: radial-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+/* Subtle pearl dot-grid */
+.bg-pearl-grid {
+  background-image: radial-gradient(rgba(104, 117, 245, 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Glassmorphism surface */
-.glass-white {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    0 20px 50px -20px rgba(15, 23, 42, 0.09),
-    0 1px 2px rgba(15, 23, 42, 0.04);
+/* Multi-colour Aurora Prism heading text */
+.aurora-text {
+  background: linear-gradient(115deg, #6875f5 0%, #a78bfa 36%, #55dde0 72%, #ff9b9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Animated gradient border wrapper */
+/* Soft Lavender-Cyan Iridescent Glass Card */
 .gradient-border-card {
   position: relative;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-radius: 1.5rem;
 }
 .gradient-border-card::before {
@@ -76,17 +75,52 @@ h1, h2, h3, h4, .font-display {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(125deg, rgba(37, 99, 235, 0.35), rgba(124, 58, 237, 0.3), rgba(6, 182, 212, 0.35));
+  padding: 1.25px;
+  background: linear-gradient(
+    130deg,
+    rgba(167, 139, 250, 0.55),
+    rgba(85, 221, 224, 0.5),
+    rgba(255, 155, 155, 0.42),
+    rgba(104, 117, 245, 0.55)
+  );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.45;
+  opacity: 0.55;
   transition: opacity 0.3s ease;
 }
 .gradient-border-card:hover::before {
   opacity: 1;
+}
+
+/* Animated Coral-Violet-Iris Aurora Button */
+.btn-aurora {
+  background: linear-gradient(120deg, #6875f5 0%, #a78bfa 48%, #ff9b9b 100%);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  color: #ffffff;
+  transition: background-position 0.45s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 14px 32px -10px rgba(104, 117, 245, 0.45);
+}
+.btn-aurora:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -10px rgba(167, 139, 250, 0.55);
+}
+
+/* Animated Aurora Hero Orbs */
+@keyframes aurora-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-float 12s ease-in-out infinite;
 }
 
 /* Infinite marquee animation */
@@ -113,6 +147,7 @@ h1, h2, h3, h4, .font-display {
   html {
     scroll-behavior: auto;
   }
+  .animate-aurora,
   .animate-marquee {
     animation: none;
   }

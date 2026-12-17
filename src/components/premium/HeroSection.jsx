@@ -12,16 +12,23 @@ export default function HeroSection({ owner }) {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] flex items-center bg-white bg-white-grid pt-28 pb-20 sm:pt-32 sm:pb-24 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center bg-[#FAFAFF] bg-pearl-grid pt-28 pb-20 sm:pt-32 sm:pb-24 overflow-hidden"
     >
-      {/* Subtle Apple-inspired radial ambient wash */}
+      {/* Animated Aurora Gradients in Hero Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 65% 55% at 78% 28%, rgba(37, 99, 235, 0.07), transparent 65%), radial-gradient(ellipse 50% 45% at 18% 82%, rgba(124, 58, 237, 0.06), transparent 65%)',
-        }}
+        className="pointer-events-none absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full blur-3xl opacity-45 animate-aurora"
+        style={{ background: 'radial-gradient(circle, rgba(167,139,250,0.36), transparent 68%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-10 right-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-40 animate-aurora"
+        style={{ background: 'radial-gradient(circle, rgba(85,221,224,0.34), transparent 68%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 left-1/3 w-[480px] h-[480px] rounded-full blur-3xl opacity-35"
+        style={{ background: 'radial-gradient(circle, rgba(255,155,155,0.32), transparent 68%)' }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
@@ -32,9 +39,9 @@ export default function HeroSection({ owner }) {
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-sm"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-[#A78BFA]/35 text-xs font-semibold text-[#20243A] shadow-sm backdrop-blur-md"
             >
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#6875F5] to-[#55DDE0] animate-pulse" />
               <span>Available for Opportunities · {owner.location}</span>
             </motion.div>
 
@@ -43,10 +50,10 @@ export default function HeroSection({ owner }) {
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-                className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-slate-950 leading-[1.05] tracking-[-0.035em]"
+                className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#20243A] leading-[1.05] tracking-[-0.035em]"
               >
                 {owner.headline}
-                <span className="block mt-2 bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent">
+                <span className="block mt-2 aurora-text">
                   {owner.subHeadline}
                 </span>
               </motion.h1>
@@ -55,7 +62,7 @@ export default function HeroSection({ owner }) {
                 initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
-                className="text-sm sm:text-base font-semibold text-slate-700"
+                className="text-sm sm:text-base font-semibold text-[#525870]"
               >
                 {owner.title}
               </motion.p>
@@ -71,15 +78,15 @@ export default function HeroSection({ owner }) {
               {owner.highlights.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 text-xs sm:text-sm font-medium text-slate-800"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/85 border border-[#A78BFA]/25 text-xs sm:text-sm font-medium text-[#20243A] shadow-sm backdrop-blur-md"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#6875F5] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
             </motion.div>
 
-            {/* Magnetic CTA Buttons */}
+            {/* Magnetic Aurora Buttons */}
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -89,7 +96,7 @@ export default function HeroSection({ owner }) {
               <MagneticButton>
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-slate-950 hover:bg-blue-600 transition-colors shadow-[0_14px_30px_-10px_rgba(37,99,235,0.45)]"
+                  className="btn-aurora inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold"
                 >
                   <span>Explore My Work</span>
                   <ArrowRight className="w-4 h-4" />
@@ -100,7 +107,7 @@ export default function HeroSection({ owner }) {
                 <a
                   href={owner.resumeUrl}
                   download={owner.resumeFileName}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-slate-900 bg-white border border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-[#20243A] bg-white/90 border border-[#A78BFA]/35 hover:border-[#6875F5] hover:text-[#6875F5] transition-colors shadow-sm backdrop-blur-md"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Resume</span>
@@ -110,16 +117,16 @@ export default function HeroSection({ owner }) {
               <MagneticButton>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-violet-700 bg-violet-50 border border-violet-200/80 hover:bg-violet-100 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-[#20243A] bg-gradient-to-r from-[#FF9B9B]/20 via-[#A78BFA]/20 to-[#55DDE0]/20 border border-[#FF9B9B]/40 hover:border-[#A78BFA] transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <MessageSquare className="w-4 h-4 text-[#6875F5]" />
                   <span>Let&apos;s Connect</span>
                 </a>
               </MagneticButton>
             </motion.div>
           </div>
 
-          {/* Right 3D Interactive Digital Workspace */}
+          {/* Right 3D Iridescent Digital Workspace */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}

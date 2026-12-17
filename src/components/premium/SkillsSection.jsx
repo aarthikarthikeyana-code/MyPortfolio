@@ -12,53 +12,74 @@ const ICON_MAP = {
   design: Palette,
 };
 
-const ACCENT_MAP = {
-  blue: {
-    badge: 'bg-blue-50 text-blue-700 border-blue-200/80',
-    icon: 'bg-blue-50 text-blue-600 border-blue-200/70',
-    spotlight: 'rgba(37, 99, 235, 0.10)',
+const PASTEL_STYLES = [
+  {
+    bg: 'bg-gradient-to-br from-white via-[#F5F3FF]/80 to-[#EEF2FF]/70',
+    icon: 'bg-[#6875F5]/12 text-[#6875F5] border-[#6875F5]/25',
+    badge: 'bg-white/90 text-[#20243A] border-[#6875F5]/25',
+    spotlight: 'rgba(104, 117, 245, 0.14)',
   },
-  violet: {
-    badge: 'bg-violet-50 text-violet-700 border-violet-200/80',
-    icon: 'bg-violet-50 text-violet-600 border-violet-200/70',
-    spotlight: 'rgba(124, 58, 237, 0.10)',
+  {
+    bg: 'bg-gradient-to-br from-white via-[#ECFEFF]/80 to-[#F5F3FF]/65',
+    icon: 'bg-[#55DDE0]/18 text-[#0E7490] border-[#55DDE0]/40',
+    badge: 'bg-white/90 text-[#20243A] border-[#55DDE0]/35',
+    spotlight: 'rgba(85, 221, 224, 0.16)',
   },
-  cyan: {
-    badge: 'bg-cyan-50 text-cyan-700 border-cyan-200/80',
-    icon: 'bg-cyan-50 text-cyan-600 border-cyan-200/70',
-    spotlight: 'rgba(6, 182, 212, 0.10)',
+  {
+    bg: 'bg-gradient-to-br from-white via-[#FFF1F2]/75 to-[#F5F3FF]/65',
+    icon: 'bg-[#FF9B9B]/18 text-[#BE123C] border-[#FF9B9B]/40',
+    badge: 'bg-white/90 text-[#20243A] border-[#FF9B9B]/35',
+    spotlight: 'rgba(255, 155, 155, 0.16)',
   },
-};
+  {
+    bg: 'bg-gradient-to-br from-white via-[#F5F3FF]/80 to-[#ECFEFF]/65',
+    icon: 'bg-[#A78BFA]/15 text-[#6D28D9] border-[#A78BFA]/30',
+    badge: 'bg-white/90 text-[#20243A] border-[#A78BFA]/30',
+    spotlight: 'rgba(167, 139, 250, 0.16)',
+  },
+  {
+    bg: 'bg-gradient-to-br from-white via-[#EEF2FF]/75 to-[#FFF1F2]/60',
+    icon: 'bg-[#6875F5]/12 text-[#6875F5] border-[#A78BFA]/30',
+    badge: 'bg-white/90 text-[#20243A] border-[#A78BFA]/25',
+    spotlight: 'rgba(104, 117, 245, 0.14)',
+  },
+  {
+    bg: 'bg-gradient-to-br from-white via-[#FFF1F2]/70 to-[#ECFEFF]/70',
+    icon: 'bg-[#FF9B9B]/18 text-[#BE123C] border-[#55DDE0]/35',
+    badge: 'bg-white/90 text-[#20243A] border-[#55DDE0]/35',
+    spotlight: 'rgba(85, 221, 224, 0.15)',
+  },
+];
 
 export default function SkillsSection({ skillGroups }) {
   const reduceMotion = useReducedMotion();
   const allSkills = skillGroups.flatMap((g) => g.items);
 
   return (
-    <section id="skills" className="py-24 sm:py-32 bg-white">
+    <section id="skills" className="py-24 sm:py-32 bg-[#FAFAFF]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-violet-600 mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#A78BFA]/35 text-xs font-semibold text-[#6875F5] mb-4 shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#A78BFA] to-[#55DDE0]" />
             Skills &amp; Technologies
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 mb-3">
-            Engineering &amp; Design Stack
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#20243A] mb-3">
+            Engineering &amp; <span className="aurora-text">Design Stack</span>
           </h2>
-          <p className="text-base text-slate-600">
+          <p className="text-base text-[#525870]">
             Interactive overview of the mobile, frontend, backend, database, and creative tools I use in production.
           </p>
         </div>
 
         {/* Infinite Technology Marquee */}
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC] py-4 mb-12">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#F8FAFC] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#F8FAFC] to-transparent z-10" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#A78BFA]/25 bg-white/85 py-4 mb-12 shadow-sm">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent z-10" />
           <div className="animate-marquee flex items-center gap-3 px-4">
             {[...allSkills, ...allSkills].map((skill, idx) => (
               <span
                 key={`${skill}-${idx}`}
-                className="px-4 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-sm whitespace-nowrap"
+                className="px-4 py-1.5 rounded-full bg-[#FAFAFF] border border-[#A78BFA]/25 text-xs font-semibold text-[#20243A] shadow-sm whitespace-nowrap"
               >
                 {skill}
               </span>
@@ -66,11 +87,11 @@ export default function SkillsSection({ skillGroups }) {
           </div>
         </div>
 
-        {/* 6 Interactive 3D-Tilt Spotlight Skill Cards */}
+        {/* 6 Individual Pastel Gradient 3D Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillGroups.map((group, idx) => {
             const Icon = ICON_MAP[group.id] || Code2;
-            const theme = ACCENT_MAP[group.accent] || ACCENT_MAP.blue;
+            const pastel = PASTEL_STYLES[idx % PASTEL_STYLES.length];
 
             return (
               <motion.div
@@ -80,23 +101,23 @@ export default function SkillsSection({ skillGroups }) {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
               >
-                <SpotlightCard spotlightColor={theme.spotlight} className="p-7 h-full">
+                <SpotlightCard spotlightColor={pastel.spotlight} className={`p-7 h-full ${pastel.bg}`}>
                   <div className="flex flex-col justify-between h-full gap-5">
                     <div>
                       <div className="flex items-center gap-3.5 mb-3">
-                        <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ${theme.icon}`}>
+                        <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ${pastel.icon}`}>
                           <Icon className="w-5 h-5" />
                         </div>
-                        <h3 className="font-display text-lg font-bold text-slate-950">{group.title}</h3>
+                        <h3 className="font-display text-lg font-bold text-[#20243A]">{group.title}</h3>
                       </div>
-                      <p className="text-sm text-slate-600 leading-relaxed">{group.description}</p>
+                      <p className="text-sm text-[#525870] leading-relaxed">{group.description}</p>
                     </div>
 
                     <div className="flex flex-wrap gap-2 pt-2">
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-transform duration-200 hover:-translate-y-0.5 ${theme.badge}`}
+                          className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-transform duration-200 hover:-translate-y-0.5 ${pastel.badge}`}
                         >
                           {item}
                         </span>

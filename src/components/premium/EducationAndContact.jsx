@@ -42,7 +42,7 @@ export default function EducationAndContact({ owner, education }) {
   return (
     <>
       {/* ═══ EDUCATION ═══════════════════════════════════════ */}
-      <section id="education" className="py-20 sm:py-24 bg-white">
+      <section id="education" className="py-20 sm:py-24 bg-[#FAFAFF]">
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -53,25 +53,25 @@ export default function EducationAndContact({ owner, education }) {
             <SpotlightCard className="p-7 sm:p-10">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="flex items-start gap-5">
-                  <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200/80 flex items-center justify-center shrink-0">
-                    <GraduationCap className="w-7 h-7 text-blue-600" />
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6875F5]/15 via-[#A78BFA]/15 to-[#55DDE0]/20 border border-[#A78BFA]/35 flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-7 h-7 text-[#6875F5]" />
                   </div>
                   <div>
-                    <span className="inline-block text-xs font-bold uppercase tracking-widest text-blue-600 mb-1">
+                    <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#6875F5] mb-1">
                       Education
                     </span>
-                    <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-950">
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#20243A]">
                       {education.degree}
                     </h2>
-                    <p className="text-sm sm:text-base text-slate-600 mt-1">{education.institution}</p>
+                    <p className="text-sm sm:text-base text-[#525870] mt-1">{education.institution}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 self-start sm:self-center">
-                  <span className="px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-900">
+                  <span className="px-4 py-2 rounded-full bg-white border border-[#A78BFA]/30 text-xs sm:text-sm font-bold text-[#20243A]">
                     {education.year}
                   </span>
-                  <span className="px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-xs sm:text-sm font-bold text-blue-700">
+                  <span className="px-4 py-2 rounded-full bg-gradient-to-r from-[#6875F5]/12 to-[#55DDE0]/18 border border-[#6875F5]/30 text-xs sm:text-sm font-bold text-[#20243A]">
                     {education.score}
                   </span>
                 </div>
@@ -82,17 +82,22 @@ export default function EducationAndContact({ owner, education }) {
       </section>
 
       {/* ═══ CONTACT SECTION ═════════════════════════════════ */}
-      <section id="contact" className="py-24 sm:py-32 bg-[#F8FAFC] border-t border-slate-200/70">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <section id="contact" className="relative py-24 sm:py-32 bg-white border-t border-indigo-100/70 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-0 w-[440px] h-[440px] rounded-full blur-3xl opacity-35"
+          style={{ background: 'radial-gradient(circle, rgba(167,139,250,0.35), rgba(85,221,224,0.25), transparent 70%)' }}
+        />
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-blue-600 shadow-sm mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAFAFF] border border-[#A78BFA]/35 text-xs font-semibold text-[#6875F5] shadow-sm mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#6875F5] to-[#FF9B9B]" />
               Get In Touch
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 mb-4">
-              Have an Idea? Let&apos;s Build Something Amazing.
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#20243A] mb-4">
+              Have an Idea? <span className="aurora-text">Let&apos;s Build Something Amazing.</span>
             </h2>
-            <p className="text-base text-slate-600">
+            <p className="text-base text-[#525870]">
               Open to Flutter Mobile Application Developer, React.js / MERN Stack Developer, and UI/UX Design opportunities.
             </p>
           </div>
@@ -248,14 +253,14 @@ export default function EducationAndContact({ owner, education }) {
                     <MagneticButton>
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-950 hover:bg-blue-600 text-white text-sm font-semibold transition-colors shadow-lg"
+                        className="btn-aurora inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold"
                       >
                         <Send className="w-4 h-4" />
                         <span>Send Message</span>
                       </button>
                     </MagneticButton>
                     {sent && (
-                      <span className="text-xs font-semibold text-blue-600">
+                      <span className="text-xs font-semibold text-[#6875F5]">
                         Opening your email client to send message...
                       </span>
                     )}

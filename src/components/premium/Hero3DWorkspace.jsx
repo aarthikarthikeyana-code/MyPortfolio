@@ -18,48 +18,92 @@ const MOBILE_SCREENS = [
   { label: 'Track and Trace', src: '/assets/images/projects/track-and-trace.jpg' },
 ];
 
-function AbstractGeometry({ pointer }) {
-  const icoRef = useRef(null);
-  const torusRef = useRef(null);
+function AuroraGlassScene({ pointer }) {
+  const liquidRef = useRef(null);
+  const sphereRef = useRef(null);
+  const panelRef = useRef(null);
 
   useFrame((_, delta) => {
-    if (icoRef.current) {
-      icoRef.current.rotation.y += delta * 0.28;
-      icoRef.current.rotation.x += (pointer.current.y * 0.35 - icoRef.current.rotation.x) * 0.05;
+    if (liquidRef.current) {
+      liquidRef.current.rotation.y += delta * 0.25;
+      liquidRef.current.rotation.x += (pointer.current.y * 0.4 - liquidRef.current.rotation.x) * 0.05;
     }
-    if (torusRef.current) {
-      torusRef.current.rotation.x += delta * 0.22;
-      torusRef.current.rotation.z += delta * 0.16;
+    if (sphereRef.current) {
+      sphereRef.current.rotation.y -= delta * 0.2;
+    }
+    if (panelRef.current) {
+      panelRef.current.rotation.z += delta * 0.08;
     }
   });
 
   return (
     <group>
-      <Float speed={1.8} rotationIntensity={0.35} floatIntensity={0.65}>
-        <mesh ref={icoRef} position={[-1.4, 0.9, -0.8]}>
-          <icosahedronGeometry args={[1.05, 0]} />
-          <meshStandardMaterial color="#2563EB" wireframe transparent opacity={0.42} />
+      {/* Iridescent 3D Glass Sphere */}
+      <Float speed={2.2} rotationIntensity={0.4} floatIntensity={0.8}>
+        <mesh ref={sphereRef} position={[-1.65, 1.05, -0.7]}>
+          <sphereGeometry args={[0.72, 48, 48]} />
+          <meshPhysicalMaterial
+            color="#e9e7ff"
+            roughness={0.08}
+            metalness={0.05}
+            transmission={0.78}
+            thickness={1.2}
+            ior={1.45}
+            clearcoat={1}
+            clearcoatRoughness={0.06}
+            iridescence={1}
+            iridescenceIOR={1.38}
+          />
         </mesh>
       </Float>
 
-      <Float speed={2.1} rotationIntensity={0.5} floatIntensity={0.8}>
-        <mesh ref={torusRef} position={[1.55, -0.85, -1.1]}>
-          <torusKnotGeometry args={[0.55, 0.16, 96, 16]} />
-          <meshStandardMaterial color="#7C3AED" roughness={0.25} metalness={0.65} transparent opacity={0.35} />
+      {/* 3D Liquid Gradient Torus Knot */}
+      <Float speed={1.9} rotationIntensity={0.55} floatIntensity={0.75}>
+        <mesh ref={liquidRef} position={[1.55, -0.85, -0.9]}>
+          <torusKnotGeometry args={[0.56, 0.19, 128, 24]} />
+          <meshPhysicalMaterial
+            color="#A78BFA"
+            roughness={0.14}
+            metalness={0.25}
+            clearcoat={1}
+            iridescence={1}
+            iridescenceIOR={1.45}
+            transparent
+            opacity={0.72}
+          />
         </mesh>
       </Float>
 
-      <Float speed={2.4} floatIntensity={0.9}>
-        <mesh position={[1.65, 1.35, -1.4]}>
-          <sphereGeometry args={[0.28, 32, 32]} />
-          <meshStandardMaterial color="#06B6D4" roughness={0.2} metalness={0.5} transparent opacity={0.55} />
+      {/* Floating Transparent Glass Panel */}
+      <Float speed={1.7} rotationIntensity={0.35} floatIntensity={0.65}>
+        <mesh ref={panelRef} position={[1.7, 1.25, -1.25]} rotation={[0.35, -0.45, 0.2]}>
+          <boxGeometry args={[1.15, 0.78, 0.06]} />
+          <meshPhysicalMaterial
+            color="#55DDE0"
+            roughness={0.1}
+            transmission={0.82}
+            thickness={0.4}
+            ior={1.4}
+            iridescence={0.9}
+            transparent
+            opacity={0.55}
+          />
         </mesh>
       </Float>
 
-      <Float speed={1.6} floatIntensity={0.7}>
-        <mesh position={[-1.7, -1.15, -1.3]}>
-          <octahedronGeometry args={[0.32, 0]} />
-          <meshStandardMaterial color="#2563EB" roughness={0.25} metalness={0.5} transparent opacity={0.45} />
+      {/* Small Coral-Tinted Iridescent Orb */}
+      <Float speed={2.5} floatIntensity={0.95}>
+        <mesh position={[-1.65, -1.15, -1.1]}>
+          <sphereGeometry args={[0.34, 36, 36]} />
+          <meshPhysicalMaterial
+            color="#FF9B9B"
+            roughness={0.12}
+            metalness={0.15}
+            clearcoat={1}
+            iridescence={1}
+            transparent
+            opacity={0.7}
+          />
         </mesh>
       </Float>
     </group>
@@ -67,8 +111,9 @@ function AbstractGeometry({ pointer }) {
 }
 
 /**
- * Floating Interactive 3D Digital Workspace:
- * Three.js geometric canvas + floating Browser Window + floating Mobile Device Mockup.
+ * Aurora Prism Interactive 3D Workspace:
+ * Iridescent Three.js glass spheres, liquid gradient shapes, blurred aurora orbs,
+ * and floating 3D laptop & smartphone mockups.
  */
 export default function Hero3DWorkspace() {
   const reduceMotion = useReducedMotion();
@@ -103,61 +148,70 @@ export default function Hero3DWorkspace() {
         pointer.current = { x: 0, y: 0 };
         setTilt({ rx: 0, ry: 0 });
       }}
-      className="relative w-full min-h-[420px] sm:min-h-[490px] flex items-center justify-center"
+      className="relative w-full min-h-[430px] sm:min-h-[500px] flex items-center justify-center"
       style={{ perspective: '1400px' }}
     >
-      {/* Subtle Electric Blue / Violet / Cyan Ambient Glow */}
+      {/* Blurred Aurora Gradient Orbs behind 3D Elements */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-6 rounded-full opacity-70 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle at 35% 35%, rgba(37, 99, 235, 0.14), transparent 55%), radial-gradient(circle at 72% 65%, rgba(124, 58, 237, 0.14), transparent 55%), radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.12), transparent 50%)',
-        }}
+        className="pointer-events-none absolute -top-4 left-4 w-64 h-64 rounded-full blur-3xl opacity-50 animate-aurora"
+        style={{ background: 'radial-gradient(circle, rgba(167,139,250,0.45), transparent 70%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-4 w-72 h-72 rounded-full blur-3xl opacity-50 animate-aurora"
+        style={{ background: 'radial-gradient(circle, rgba(85,221,224,0.42), transparent 70%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full blur-3xl opacity-35"
+        style={{ background: 'radial-gradient(circle, rgba(255,155,155,0.4), transparent 70%)' }}
       />
 
-      {/* Three.js 3D Geometric Layer */}
+      {/* Three.js Iridescent Glass & Liquid Gradient Layer */}
       {!reduceMotion && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
           <Canvas camera={{ position: [0, 0, 5.5], fov: 42 }} dpr={[1, 1.5]}>
-            <ambientLight intensity={1.1} />
-            <directionalLight position={[4, 6, 5]} intensity={1.4} color="#ffffff" />
-            <pointLight position={[-4, -3, 3]} intensity={0.9} color="#06B6D4" />
+            <ambientLight intensity={1.3} />
+            <directionalLight position={[4, 6, 5]} intensity={1.6} color="#ffffff" />
+            <pointLight position={[-4, 3, 4]} intensity={1.4} color="#A78BFA" />
+            <pointLight position={[4, -3, 3]} intensity={1.3} color="#55DDE0" />
+            <pointLight position={[0, -4, 2]} intensity={1.1} color="#FF9B9B" />
             <Suspense fallback={null}>
-              <AbstractGeometry pointer={pointer} />
+              <AuroraGlassScene pointer={pointer} />
             </Suspense>
           </Canvas>
         </div>
       )}
 
-      {/* Floating 3D Parallax Workspace Group */}
+      {/* Floating 3D Parallax Laptop & Smartphone Mockups */}
       <motion.div
         animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
         transition={{ type: 'spring', stiffness: 140, damping: 20 }}
         style={{ transformStyle: 'preserve-3d' }}
         className="relative z-10 w-full max-w-[540px] flex items-center justify-center py-6"
       >
-        {/* Floating Browser Window (MERN / Web) */}
+        {/* 3D Floating Iridescent Laptop/Browser Mockup */}
         <motion.div
           animate={reduceMotion ? undefined : { y: [-6, 6, -6] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-[86%] sm:w-[82%] rounded-2xl bg-white/95 border border-slate-200/90 p-2.5 shadow-[0_32px_70px_-18px_rgba(15,23,42,0.22)] backdrop-blur-xl -translate-x-4 sm:-translate-x-7"
+          className="gradient-border-card w-[86%] sm:w-[82%] p-2.5 shadow-[0_32px_70px_-18px_rgba(104,117,245,0.26)] -translate-x-4 sm:-translate-x-7"
         >
-          <div className="flex items-center justify-between gap-2 px-2 pb-2 border-b border-slate-100">
+          <div className="flex items-center justify-between gap-2 px-2 pb-2 border-b border-indigo-100/80">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF9B9B]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#A78BFA]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#55DDE0]" />
             </div>
-            <span className="font-mono-code text-[10px] text-slate-500 truncate max-w-[210px]">
+            <span className="font-mono-code text-[10px] text-[#525870] truncate max-w-[210px]">
               {activeBrowser.label}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-mono-code text-[9px] font-semibold">
+            <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#6875F5]/15 to-[#55DDE0]/20 text-[#20243A] font-mono-code text-[9px] font-semibold">
               MERN
             </span>
           </div>
 
-          <div className="relative mt-2 w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-50 border border-slate-100">
+          <div className="relative mt-2 w-full aspect-[16/10] rounded-xl overflow-hidden bg-white border border-indigo-100/60">
             <AnimatePresence mode="wait">
               <motion.img
                 key={activeBrowser.src}
@@ -173,15 +227,15 @@ export default function Hero3DWorkspace() {
           </div>
         </motion.div>
 
-        {/* Floating Mobile Device Mockup (Flutter / Android) */}
+        {/* 3D Floating Pearl-Glass Smartphone Mockup */}
         <motion.div
           animate={reduceMotion ? undefined : { y: [8, -8, 8] }}
           transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute right-0 sm:right-1 -bottom-2 sm:bottom-0 w-[33%] max-w-[162px] rounded-[26px] bg-slate-900 p-1.5 border border-slate-700/80 shadow-[0_28px_55px_-12px_rgba(37,99,235,0.28)]"
-          style={{ transform: 'translateZ(40px)' }}
+          className="gradient-border-card absolute right-0 sm:right-1 -bottom-2 sm:bottom-0 w-[33%] max-w-[162px] !rounded-[26px] p-1.5 shadow-[0_28px_60px_-14px_rgba(167,139,250,0.34)]"
+          style={{ transform: 'translateZ(42px)' }}
         >
-          <div className="w-10 h-1 rounded-full bg-slate-700 mx-auto my-1" />
-          <div className="relative w-full aspect-[9/19] rounded-[20px] overflow-hidden bg-white">
+          <div className="w-10 h-1 rounded-full bg-gradient-to-r from-[#A78BFA] to-[#55DDE0] mx-auto my-1" />
+          <div className="relative w-full aspect-[9/19] rounded-[20px] overflow-hidden bg-white border border-indigo-100/70">
             <AnimatePresence mode="wait">
               <motion.img
                 key={activeMobile.src}
@@ -197,41 +251,41 @@ export default function Hero3DWorkspace() {
           </div>
         </motion.div>
 
-        {/* Floating Technology Symbol Pills */}
+        {/* Floating Holographic Technology Pills */}
         <motion.div
           animate={reduceMotion ? undefined : { y: [-4, 5, -4] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 border border-slate-200 shadow-lg absolute -top-2 left-2 backdrop-blur-md"
+          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 border border-[#A78BFA]/35 shadow-lg absolute -top-2 left-2 backdrop-blur-md"
         >
-          <Smartphone className="w-3.5 h-3.5 text-blue-600" />
-          <span className="text-xs font-bold text-slate-800">Flutter &amp; Dart</span>
+          <Smartphone className="w-3.5 h-3.5 text-[#6875F5]" />
+          <span className="text-xs font-bold text-[#20243A]">Flutter &amp; Dart</span>
         </motion.div>
 
         <motion.div
           animate={reduceMotion ? undefined : { y: [5, -5, 5] }}
           transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 border border-slate-200 shadow-lg absolute top-4 right-2 backdrop-blur-md"
+          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 border border-[#55DDE0]/45 shadow-lg absolute top-4 right-2 backdrop-blur-md"
         >
-          <Layers className="w-3.5 h-3.5 text-violet-600" />
-          <span className="text-xs font-bold text-slate-800">MERN Stack</span>
+          <Layers className="w-3.5 h-3.5 text-[#A78BFA]" />
+          <span className="text-xs font-bold text-[#20243A]">MERN Stack</span>
         </motion.div>
 
         <motion.div
           animate={reduceMotion ? undefined : { y: [-5, 4, -5] }}
           transition={{ duration: 5.0, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 border border-slate-200 shadow-lg absolute -bottom-3 left-6 backdrop-blur-md"
+          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 border border-[#55DDE0]/45 shadow-lg absolute -bottom-3 left-6 backdrop-blur-md"
         >
-          <Code2 className="w-3.5 h-3.5 text-cyan-600" />
-          <span className="text-xs font-bold text-slate-800">React.js</span>
+          <Code2 className="w-3.5 h-3.5 text-[#55DDE0]" />
+          <span className="text-xs font-bold text-[#20243A]">React.js</span>
         </motion.div>
 
         <motion.div
           animate={reduceMotion ? undefined : { y: [4, -4, 4] }}
           transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 border border-slate-200 shadow-lg absolute -top-5 left-1/2 -translate-x-1/2 backdrop-blur-md"
+          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 border border-[#FF9B9B]/45 shadow-lg absolute -top-5 left-1/2 -translate-x-1/2 backdrop-blur-md"
         >
-          <Palette className="w-3.5 h-3.5 text-violet-600" />
-          <span className="text-xs font-bold text-slate-800">UI/UX &amp; Design</span>
+          <Palette className="w-3.5 h-3.5 text-[#FF9B9B]" />
+          <span className="text-xs font-bold text-[#20243A]">UI/UX &amp; Design</span>
         </motion.div>
       </motion.div>
     </div>

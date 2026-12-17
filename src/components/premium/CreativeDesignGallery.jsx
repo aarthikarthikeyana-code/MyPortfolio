@@ -32,18 +32,18 @@ export default function CreativeDesignGallery({ creatives }) {
   const activePoster = lightboxIdx !== null ? filtered[lightboxIdx] : null;
 
   return (
-    <section id="creatives" className="py-24 sm:py-32 bg-[#F8FAFC] border-y border-slate-200/70">
+    <section id="creatives" className="py-24 sm:py-32 bg-white border-y border-indigo-100/70">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-violet-600 shadow-sm mb-4">
-              <Palette className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAFAFF] border border-[#FF9B9B]/40 text-xs font-semibold text-[#6875F5] shadow-sm mb-4">
+              <Palette className="w-3.5 h-3.5 text-[#FF9B9B]" />
               Creative Design Gallery
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 mb-3">
-              Posters, Brand Visuals &amp; Creatives
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#20243A] mb-3">
+              Posters, <span className="aurora-text">Brand Visuals</span> &amp; Creatives
             </h2>
-            <p className="text-base text-slate-600">
+            <p className="text-base text-[#525870]">
               Social media posters, promotional creatives, branding visuals, and digital marketing designs created for Dream Country Visas and client campaigns.
             </p>
           </div>
@@ -51,7 +51,7 @@ export default function CreativeDesignGallery({ creatives }) {
           <div
             role="tablist"
             aria-label="Filter creative posters"
-            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm self-start lg:self-auto"
+            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#FAFAFF] border border-[#A78BFA]/25 shadow-sm self-start lg:self-auto"
           >
             {CATEGORIES.map((cat) => {
               const active = category === cat;
@@ -66,13 +66,13 @@ export default function CreativeDesignGallery({ creatives }) {
                     setLightboxIdx(null);
                   }}
                   className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                    active ? 'text-white' : 'text-slate-600 hover:text-slate-950'
+                    active ? 'text-white' : 'text-[#525870] hover:text-[#20243A]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="creative-filter-pill"
-                      className="absolute inset-0 rounded-xl bg-violet-600"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#A78BFA] via-[#6875F5] to-[#FF9B9B]"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                     />
                   )}

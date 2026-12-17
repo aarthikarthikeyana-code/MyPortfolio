@@ -38,12 +38,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-slate-900 selection:bg-blue-50 selection:text-blue-700">
-        {/* Top Gradient Scroll Progress Bar */}
+      <div className="min-h-screen bg-[#FAFAFF] text-[#20243A] selection:bg-[#A78BFA]/20 selection:text-[#20243A]">
+        {/* Top Aurora Prism Scroll Progress Bar */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX, transformOrigin: 'left' }}
-          className="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500"
+          className="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-gradient-to-r from-[#6875F5] via-[#A78BFA] via-[#55DDE0] to-[#FF9B9B]"
         />
 
         <FloatingDockNav owner={owner} navItems={navItems} activeId={activeId} />

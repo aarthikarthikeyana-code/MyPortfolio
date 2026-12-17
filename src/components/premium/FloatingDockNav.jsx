@@ -7,18 +7,18 @@ export default function FloatingDockNav({ owner, navItems, activeId }) {
 
   return (
     <>
-      {/* Top Apple-inspired Minimal Glass Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/70">
+      {/* Top Pearl White Glass Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAFAFF]/80 backdrop-blur-xl border-b border-[#A78BFA]/20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-6">
           <a href="#home" className="flex items-center gap-2.5 group">
-            <span className="w-9 h-9 rounded-xl bg-slate-950 text-white font-display font-extrabold text-sm flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6875F5] via-[#A78BFA] to-[#55DDE0] text-white font-display font-extrabold text-sm flex items-center justify-center shadow-sm">
               AK
             </span>
             <div className="leading-tight">
-              <span className="block font-display text-sm sm:text-base font-bold text-slate-950">
+              <span className="block font-display text-sm sm:text-base font-bold text-[#20243A]">
                 {owner.name}
               </span>
-              <span className="hidden sm:block font-mono-code text-[10px] text-slate-500">
+              <span className="hidden sm:block font-mono-code text-[10px] text-[#525870]">
                 Flutter · React · MERN · UI/UX
               </span>
             </div>
@@ -34,14 +34,14 @@ export default function FloatingDockNav({ owner, navItems, activeId }) {
                     key={item.id}
                     href={`#${item.id}`}
                     className={`relative py-1 text-xs font-semibold transition-colors ${
-                      isActive ? 'text-blue-600' : 'text-slate-600 hover:text-slate-950'
+                      isActive ? 'text-[#6875F5]' : 'text-[#525870] hover:text-[#20243A]'
                     }`}
                   >
                     {item.label}
                     {isActive && (
                       <motion.span
                         layoutId="top-nav-pill"
-                        className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-blue-600"
+                        className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#6875F5] via-[#A78BFA] to-[#55DDE0]"
                       />
                     )}
                   </a>
@@ -53,7 +53,7 @@ export default function FloatingDockNav({ owner, navItems, activeId }) {
             <a
               href={owner.resumeUrl}
               download={owner.resumeFileName}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-950 hover:bg-blue-600 text-white text-xs font-semibold transition-colors shadow-sm"
+              className="btn-aurora hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Resume</span>
@@ -109,7 +109,7 @@ export default function FloatingDockNav({ owner, navItems, activeId }) {
       {/* Interactive Floating Bottom Navigation Dock (Desktop) */}
       <nav
         aria-label="Quick section dock"
-        className="hidden md:flex fixed bottom-5 left-1/2 -translate-x-1/2 z-40 items-center gap-1 px-2.5 py-2 rounded-full bg-white/85 backdrop-blur-xl border border-slate-200/90 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)]"
+        className="hidden md:flex fixed bottom-5 left-1/2 -translate-x-1/2 z-40 items-center gap-1 px-2.5 py-2 rounded-full bg-white/88 backdrop-blur-xl border border-[#A78BFA]/30 shadow-[0_18px_40px_-12px_rgba(104,117,245,0.24)]"
       >
         {navItems.map((item) => {
           const isActive = activeId === item.id;
@@ -118,13 +118,13 @@ export default function FloatingDockNav({ owner, navItems, activeId }) {
               key={item.id}
               href={`#${item.id}`}
               className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                isActive ? 'text-white' : 'text-slate-600 hover:text-slate-950'
+                isActive ? 'text-white' : 'text-[#525870] hover:text-[#20243A]'
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="floating-dock-pill"
-                  className="absolute inset-0 rounded-full bg-slate-950"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#6875F5] via-[#A78BFA] to-[#55DDE0]"
                   transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                 />
               )}

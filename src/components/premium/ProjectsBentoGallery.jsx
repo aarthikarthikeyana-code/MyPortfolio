@@ -21,22 +21,22 @@ function ProjectMockupPreview({ project, screenIdx, onSelectScreen, onOpenModal 
 
   if (project.mockupType === 'browser') {
     return (
-      <div className="relative rounded-2xl bg-slate-900 p-2 shadow-[0_20px_45px_-15px_rgba(15,23,42,0.28)] border border-slate-800">
+      <div className="relative rounded-2xl bg-gradient-to-br from-[#F5F3FF] via-white to-[#ECFEFF] p-2 shadow-[0_20px_45px_-15px_rgba(104,117,245,0.2)] border border-[#A78BFA]/30">
         <div className="flex items-center justify-between px-2 pb-1.5">
           <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-rose-400" />
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="w-2 h-2 rounded-full bg-[#FF9B9B]" />
+            <span className="w-2 h-2 rounded-full bg-[#A78BFA]" />
+            <span className="w-2 h-2 rounded-full bg-[#55DDE0]" />
           </div>
-          <span className="font-mono-code text-[9px] text-slate-400 truncate max-w-[160px]">
+          <span className="font-mono-code text-[9px] text-[#525870] truncate max-w-[160px]">
             {project.liveUrl ? 'whats-app-automations.vercel.app' : project.title}
           </span>
-          <span className="text-[9px] font-mono-code text-cyan-300">WEB</span>
+          <span className="text-[9px] font-mono-code text-[#6875F5] font-semibold">WEB</span>
         </div>
         <button
           type="button"
           onClick={() => onOpenModal(project)}
-          className="group relative block w-full aspect-[16/10] rounded-xl overflow-hidden bg-white text-left"
+          className="group relative block w-full aspect-[16/10] rounded-xl overflow-hidden bg-white text-left border border-indigo-100"
           aria-label={`Inspect ${project.title}`}
         >
           {active ? (
@@ -47,7 +47,7 @@ function ProjectMockupPreview({ project, screenIdx, onSelectScreen, onOpenModal 
               className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : null}
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/80 text-white text-[10px] font-semibold">
+          <span className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#20243A]/85 text-white text-[10px] font-semibold">
             <Maximize2 className="w-3 h-3" /> Preview
           </span>
         </button>
@@ -60,7 +60,7 @@ function ProjectMockupPreview({ project, screenIdx, onSelectScreen, onOpenModal 
                 onClick={() => onSelectScreen(idx)}
                 aria-label={`Show ${s.label}`}
                 className={`h-1 flex-1 rounded-full transition-all ${
-                  idx === screenIdx ? 'bg-cyan-400' : 'bg-slate-700 hover:bg-slate-500'
+                  idx === screenIdx ? 'bg-gradient-to-r from-[#6875F5] to-[#55DDE0]' : 'bg-indigo-100 hover:bg-indigo-200'
                 }`}
               />
             ))}
@@ -93,17 +93,17 @@ function ProjectMockupPreview({ project, screenIdx, onSelectScreen, onOpenModal 
     );
   }
 
-  // Phone device mockup
+  // Pearl-Glass Phone device mockup
   return (
     <div className="flex flex-col items-center">
       <button
         type="button"
         onClick={() => onOpenModal(project)}
         aria-label={`Inspect ${project.title}`}
-        className="group relative w-[148px] sm:w-[162px] aspect-[9/19] rounded-[26px] bg-slate-900 p-1.5 border border-slate-700 shadow-[0_22px_45px_-15px_rgba(15,23,42,0.32)] transition-transform duration-300 group-hover:-translate-y-1"
+        className="group relative w-[148px] sm:w-[162px] aspect-[9/19] rounded-[26px] bg-gradient-to-br from-white via-[#F5F3FF] to-[#ECFEFF] p-1.5 border border-[#A78BFA]/35 shadow-[0_22px_45px_-15px_rgba(104,117,245,0.24)] transition-transform duration-300 group-hover:-translate-y-1"
       >
-        <div className="w-9 h-1 rounded-full bg-slate-700 mx-auto my-1" />
-        <div className="w-full h-[calc(100%-12px)] rounded-[20px] overflow-hidden bg-slate-950 flex items-center justify-center">
+        <div className="w-9 h-1 rounded-full bg-gradient-to-r from-[#A78BFA] to-[#55DDE0] mx-auto my-1" />
+        <div className="w-full h-[calc(100%-12px)] rounded-[20px] overflow-hidden bg-white border border-indigo-100/80 flex items-center justify-center">
           {active ? (
             <img
               src={active.src}
@@ -112,12 +112,12 @@ function ProjectMockupPreview({ project, screenIdx, onSelectScreen, onOpenModal 
               className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="p-3 text-center space-y-2 text-white">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center mx-auto">
-                <Smartphone className="w-5 h-5 text-cyan-300" />
+            <div className="p-3 text-center space-y-2 text-[#20243A]">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6875F5]/15 to-[#55DDE0]/20 border border-[#A78BFA]/35 flex items-center justify-center mx-auto">
+                <Smartphone className="w-5 h-5 text-[#6875F5]" />
               </div>
               <p className="font-display text-xs font-bold leading-tight">{project.title}</p>
-              <p className="text-[10px] text-slate-400">Flutter · Python Django</p>
+              <p className="text-[10px] text-[#525870]">Flutter · Python Django</p>
             </div>
           )}
         </div>
@@ -132,7 +132,7 @@ function ProjectMockupPreview({ project, screenIdx, onSelectScreen, onOpenModal 
               onClick={() => onSelectScreen(idx)}
               aria-label={`Show ${s.label}`}
               className={`h-1.5 rounded-full transition-all ${
-                idx === screenIdx ? 'w-4 bg-blue-600' : 'w-1.5 bg-slate-300 hover:bg-slate-400'
+                idx === screenIdx ? 'w-4 bg-gradient-to-r from-[#6875F5] to-[#55DDE0]' : 'w-1.5 bg-indigo-200 hover:bg-indigo-300'
               }`}
             />
           ))}
@@ -194,11 +194,11 @@ function ProjectCard({ project, spanClass, onOpenModal }) {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-indigo-100/70">
           <button
             type="button"
             onClick={() => onOpenModal(project)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#20243A] hover:text-[#6875F5] transition-colors"
           >
             <span>Inspect Details</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -209,7 +209,7 @@ function ProjectCard({ project, spanClass, onOpenModal }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors"
+              className="btn-aurora inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
             >
               <span>Live Site</span>
               <ExternalLink className="w-3 h-3" />
@@ -257,18 +257,18 @@ export default function ProjectsBentoGallery({ projects }) {
   }, [selected]);
 
   return (
-    <section id="projects" className="py-24 sm:py-32 bg-white">
+    <section id="projects" className="py-24 sm:py-32 bg-[#FAFAFF]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-blue-600 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#A78BFA]/35 text-xs font-semibold text-[#6875F5] mb-4 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#6875F5] to-[#55DDE0]" />
               Featured Projects
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 mb-3">
-              Selected Engineering &amp; Design Work
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#20243A] mb-3">
+              Selected <span className="aurora-text">Engineering &amp; Design</span> Work
             </h2>
-            <p className="text-base text-slate-600">
+            <p className="text-base text-[#525870]">
               Bento-grid showcase of 9 production mobile, MERN stack, React.js, and digital creative projects.
             </p>
           </div>
@@ -276,7 +276,7 @@ export default function ProjectsBentoGallery({ projects }) {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 self-start lg:self-auto"
+            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white border border-[#A78BFA]/25 shadow-sm self-start lg:self-auto"
           >
             {FILTERS.map((f) => {
               const active = filter === f;
@@ -288,13 +288,13 @@ export default function ProjectsBentoGallery({ projects }) {
                   aria-selected={active}
                   onClick={() => setFilter(f)}
                   className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                    active ? 'text-white' : 'text-slate-600 hover:text-slate-950'
+                    active ? 'text-white' : 'text-[#525870] hover:text-[#20243A]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="bento-filter-pill"
-                      className="absolute inset-0 rounded-xl bg-slate-950"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#6875F5] via-[#A78BFA] to-[#55DDE0]"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                     />
                   )}
