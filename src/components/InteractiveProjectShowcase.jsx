@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Maximize2, Monitor, Smartphone, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Code2, Maximize2, Monitor, Smartphone, X } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 export default function InteractiveProjectShowcase({ projects, onOpen }) {
+  const { light } = useTheme();
   const [activeIndex, setActiveIndex] = useState(0);
   const [screenIndex, setScreenIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
@@ -62,11 +64,20 @@ export default function InteractiveProjectShowcase({ projects, onOpen }) {
         ))}
       </div>
 
-      <div className="showcase-stage" style={{ background: `radial-gradient(ellipse at 76% 35%,${accent}24,transparent 46%),linear-gradient(135deg,#0d110e 0%,#07080a 65%,#0f1411 100%)` }}>
+      <div
+        className="showcase-stage"
+        style={{
+          background: light
+            ? `radial-gradient(ellipse at 76% 35%, rgba(82,183,136,0.22), transparent 52%), linear-gradient(135deg, #ffffff 0%, #eef8f0 55%, #e2f3e6 100%)`
+            : `radial-gradient(ellipse at 76% 35%,${accent}24,transparent 46%),linear-gradient(135deg,#0d110e 0%,#07080a 65%,#0f1411 100%)`,
+        }}
+      >
         <div className="showcase-stage-grid" />
         <div className="showcase-stage-orb" />
         <div className="showcase-stage-topline">
-          <span><i /> SELECTED PROJECT</span>
+          <span>
+            <i /> DETAILED PROJECT SHOWCASE · {screenshots.length} {screenshots.length === 1 ? 'SCREEN' : 'SCREENS'} · {project.device === 'laptop' ? 'WEB / SAAS' : 'ANDROID MOBILE'}
+          </span>
           <span>{String(activeIndex + 1).padStart(2, '0')} <b>/</b> {String(projects.length).padStart(2, '0')}</span>
         </div>
 
@@ -76,15 +87,30 @@ export default function InteractiveProjectShowcase({ projects, onOpen }) {
             animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
             transition={{ duration: reduceMotion ? 0 : 0.28 }}>
             <div className="showcase-copy">
-              <p className="showcase-eyebrow" style={{ color: accent }}>{project.subtitle}</p>
+              <p className="showcase-eyebrow" style={{ color: light ? '#2d6a4f' : accent, fontWeight: 700 }}>{project.subtitle}</p>
               <h3>{project.title}</h3>
               <p className="showcase-description">{project.description}</p>
+              {project.highlights && project.highlights.length > 0 && (
+                <ul className="mt-4 space-y-2 text-xs sm:text-[13px]" style={{ color: light ? '#1e3a2b' : 'rgba(232,230,247,0.85)' }}>
+                  {project.highlights.map(hl => (
+                    <li key={hl} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: light ? '#2d6a4f' : accent }} />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="showcase-stack" aria-label="Technology stack">
                 {project.stack.map(technology => <span key={technology}>{technology}</span>)}
               </div>
               <div className="showcase-actions">
-                <button type="button" className="showcase-primary-action" onClick={() => onOpen(project)}>
-                  Explore project <ArrowUpRight size={16} />
+                <button
+                  type="button"
+                  className="showcase-primary-action"
+                  style={light ? { background: 'linear-gradient(135deg,#2d6a4f,#1b4332)', borderColor: '#2d6a4f', color: '#ffffff' } : undefined}
+                  onClick={() => onOpen(project)}
+                >
+                  Explore 3D View <ArrowUpRight size={16} />
                 </button>
                 {project.liveUrl && (
                   <a
@@ -92,7 +118,11 @@ export default function InteractiveProjectShowcase({ projects, onOpen }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="showcase-primary-action"
-                    style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', border: `1px solid ${accent}55` }}
+                    style={
+                      light
+                        ? { background: '#ffffff', color: '#1b4332', border: '1px solid rgba(45,106,79,0.35)', boxShadow: 'none' }
+                        : { background: 'rgba(255,255,255,0.08)', color: '#fff', border: `1px solid ${accent}55` }
+                    }
                   >
                     Live App <ArrowUpRight size={16} />
                   </a>

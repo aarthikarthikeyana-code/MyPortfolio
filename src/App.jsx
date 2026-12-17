@@ -152,15 +152,15 @@ export default function App() {
             <div className="flex flex-col">
               <span
                 className="font-display font-semibold text-sm tracking-[-0.01em] leading-tight transition-colors"
-                style={{ color: scrolled && light ? 'var(--ink)' : '#f8f9f4' }}
+                style={{ color: light ? 'var(--ink)' : '#f8f9f4' }}
               >
                 Aarthi Karthikeyan
               </span>
               <span
                 className="hidden sm:block font-mono text-[9px] uppercase tracking-[0.18em] leading-tight transition-colors"
-                style={{ color: scrolled && light ? 'var(--muted)' : 'rgba(234,237,221,0.62)' }}
+                style={{ color: light ? 'var(--muted)' : 'rgba(234,237,221,0.62)' }}
               >
-                Flutter · React · Django
+                Flutter · MERN Stack · Django
               </span>
             </div>
           </a>
@@ -171,8 +171,8 @@ export default function App() {
               .filter(item => item.id !== 'home')
               .map(item => {
                 const isActive = active === item.id;
-                const inkColor = scrolled && light ? 'var(--ink)' : '#f8f9f4';
-                const mutedColor = scrolled && light ? 'var(--muted)' : 'rgba(234,237,221,0.68)';
+                const inkColor = light ? 'var(--ink)' : '#f8f9f4';
+                const mutedColor = light ? 'var(--muted)' : 'rgba(234,237,221,0.68)';
                 return (
                   <a
                     key={item.id}
@@ -186,7 +186,7 @@ export default function App() {
                         layoutId="editorial-nav-underline"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] rounded-full"
-                        style={{ background: scrolled && light ? 'var(--accent)' : '#eaeddd' }}
+                        style={{ background: light ? 'var(--accent)' : '#eaeddd' }}
                       />
                     )}
                   </a>
@@ -203,10 +203,10 @@ export default function App() {
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-[12px] font-semibold tracking-[0.01em] transition-all duration-300 hover:scale-[1.03]"
               style={
-                scrolled && light
+                light
                   ? {
-                      background: '#14183A',
-                      color: '#f8f9f4',
+                      background: '#2D6A4F',
+                      color: '#ffffff',
                     }
                   : {
                       background: '#eaeddd',
@@ -223,8 +223,8 @@ export default function App() {
               aria-label="Toggle Menu"
               className="lg:hidden p-2.5 rounded-full transition-colors backdrop-blur-md"
               style={
-                scrolled && light
-                  ? { background: 'rgba(20,24,58,0.06)', color: 'var(--ink)', border: '1px solid rgba(20,24,58,0.12)' }
+                light
+                  ? { background: 'rgba(45,106,79,0.08)', color: 'var(--ink)', border: '1px solid rgba(45,106,79,0.18)' }
                   : { background: 'rgba(255,255,255,0.08)', color: '#eaeddd', border: '1px solid rgba(234,237,221,0.2)' }
               }
             >
@@ -301,6 +301,7 @@ export default function App() {
           email={PORTFOLIO_DATA.owner.email}
           github={PORTFOLIO_DATA.owner.github}
           linkedin={PORTFOLIO_DATA.owner.linkedin}
+          projects={PORTFOLIO_DATA.projects}
           featuredProject={PORTFOLIO_DATA.projects[0]}
           onPreviewProject={setSelProj}
         />

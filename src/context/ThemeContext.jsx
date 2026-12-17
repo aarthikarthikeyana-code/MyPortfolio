@@ -4,17 +4,17 @@ const ThemeContext = createContext({ light: false, toggle: () => {} });
 
 export function ThemeProvider({ children }) {
   const [light, setLight] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const saved = localStorage.getItem('theme');
+    if (typeof window === 'undefined') return true;
+    const saved = localStorage.getItem('theme-v2');
     if (saved) return saved === 'light';
-    // Flagship obsidian botanical theme matches SpotlightRevealHero seamlessly
-    return false;
+    // Pale Green & White flagship theme
+    return true;
   });
 
   useEffect(() => {
     document.documentElement.classList.toggle('light', light);
     document.documentElement.classList.toggle('dark', !light);
-    localStorage.setItem('theme', light ? 'light' : 'dark');
+    localStorage.setItem('theme-v2', light ? 'light' : 'dark');
   }, [light]);
 
   const toggle = () => setLight(v => !v);

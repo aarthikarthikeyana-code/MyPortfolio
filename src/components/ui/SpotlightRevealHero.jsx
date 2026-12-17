@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useAnimationFrame, useInView, useReducedMotion } from 'framer-motion';
-import { Download, Mail, Github, Linkedin, ArrowUpRight, Layers } from 'lucide-react';
+import { Download, Mail, Github, Linkedin, ArrowUpRight, Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CHARRED, BLOOM, SPRITE } from './spotlightAssets';
+import { useTheme } from '../../context/ThemeContext';
 
 /* Spotlight reveal hero tailored for Aarthi Karthikeyan's portfolio.
    Two pixel-aligned photos (charred branch & blooming mossy wildflowers) sit stacked.
@@ -137,11 +138,13 @@ export function SpotlightRevealHero({
   email,
   github,
   linkedin,
+  projects = [],
   featuredProject,
   onPreviewProject,
   spotlightSize = 1,
   speed = 1,
 }) {
+  const { light } = useTheme();
   const reduced = !!useReducedMotion();
   const stage = useRef(null);
   const target = useRef({ x: 0.58, y: 0.37 });
@@ -167,16 +170,29 @@ export function SpotlightRevealHero({
 
   const viewRef = useRef(null);
   const inView = useInView(viewRef, { amount: 0.05 });
+  const heroProjects = projects.length > 0 ? projects : featuredProject ? [featuredProject] : [];
+  const [heroProjIdx, setHeroProjIdx] = useState(0);
   const [heroScreenIdx, setHeroScreenIdx] = useState(0);
-  const heroScreens = featuredProject?.screenshots || [];
+  const activeHeroProj = heroProjects[heroProjIdx] || featuredProject;
+  const heroScreens = activeHeroProj?.screenshots || [];
 
   useEffect(() => {
-    if (reduced || heroScreens.length <= 1) return undefined;
+    setHeroScreenIdx(0);
+  }, [heroProjIdx]);
+
+  useEffect(() => {
+    if (reduced || heroProjects.length === 0) return undefined;
     const timer = setInterval(() => {
-      setHeroScreenIdx((prev) => (prev + 1) % heroScreens.length);
-    }, 3200);
+      setHeroScreenIdx((prev) => {
+        if (heroScreens.length > 1 && prev + 1 < heroScreens.length) {
+          return prev + 1;
+        }
+        setHeroProjIdx((p) => (p + 1) % heroProjects.length);
+        return 0;
+      });
+    }, 3000);
     return () => clearInterval(timer);
-  }, [reduced, heroScreens.length]);
+  }, [reduced, heroProjects.length, heroScreens.length]);
 
   useAnimationFrame((t) => {
     if (!inView) return;
@@ -383,7 +399,7 @@ export function SpotlightRevealHero({
       id="home"
       ref={viewRef}
       className="spotlight-hero relative w-full min-w-0 overflow-hidden"
-      style={{ background: GROUND }}
+      style={{ background: light ? '#f4faf5' : GROUND }}
     >
       <style>{STYLES}</style>
       <div
@@ -404,66 +420,101 @@ export function SpotlightRevealHero({
           '--r': reduced ? '390px' : '0px',
         }}
       >
-        {/* Charred Branch Base */}
-        <img
-          src={CHARRED}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-cover select-none"
-        />
+        {/* Background Layer: Pale Green & White Botanical or Obsidian Spotlight */}
+        {light ? (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(ellipse 80% 65% at 72% 28%, rgba(82,183,136,0.22) 0%, rgba(183,228,199,0.24) 42%, transparent 72%), linear-gradient(135deg, #ffffff 0%, #eff8f1 52%, #dff2e4 100%)',
+              }}
+            />
+            <img
+              ref={bloomImg}
+              src={BLOOM}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              onLoad={() => {
+                bloomLoaded.current = true;
+              }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none opacity-[0.12] mix-blend-multiply"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle calc(var(--r, 0px) * 1.1) at var(--sx,50%) var(--sy,44%), rgba(82,183,136,0.16) 0%, rgba(255,255,255,0) 70%)',
+              }}
+            />
+          </>
+        ) : (
+          <>
+            {/* Charred Branch Base */}
+            <img
+              src={CHARRED}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="absolute inset-0 h-full w-full object-cover select-none"
+            />
 
-        {/* Blooming Branch Revealed Through Spotlight Beam */}
-        <img
-          ref={bloomImg}
-          src={BLOOM}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          onLoad={() => {
-            bloomLoaded.current = true;
-          }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
-          style={{ maskImage: BEAM, WebkitMaskImage: BEAM }}
-        />
+            {/* Blooming Branch Revealed Through Spotlight Beam */}
+            <img
+              ref={bloomImg}
+              src={BLOOM}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              onLoad={() => {
+                bloomLoaded.current = true;
+              }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
+              style={{ maskImage: BEAM, WebkitMaskImage: BEAM }}
+            />
 
-        {/* Subtle Lamp Cone Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle calc(var(--r, 0px) * 1.15) at var(--sx,50%) var(--sy,44%), rgba(238,240,222,0.09) 0%, rgba(238,240,222,0.035) 45%, rgba(0,0,0,0) 72%)',
-          }}
-        />
+            {/* Subtle Lamp Cone Glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle calc(var(--r, 0px) * 1.15) at var(--sx,50%) var(--sy,44%), rgba(238,240,222,0.09) 0%, rgba(238,240,222,0.035) 45%, rgba(0,0,0,0) 72%)',
+              }}
+            />
 
-        {/* Edge Vignette */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(120% 90% at 55% 40%, rgba(7,8,10,0) 0%, rgba(7,8,10,0.48) 64%, rgba(7,8,10,0.88) 100%)',
-          }}
-        />
+            {/* Edge Vignette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(120% 90% at 55% 40%, rgba(7,8,10,0) 0%, rgba(7,8,10,0.48) 64%, rgba(7,8,10,0.88) 100%)',
+              }}
+            />
 
-        {/* Bottom Ground for Readable Text */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 max-md:hidden"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(7,8,10,0.94) 0%, rgba(7,8,10,0.74) 16%, rgba(7,8,10,0.28) 35%, rgba(7,8,10,0) 50%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 md:hidden"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(7,8,10,0.95) 0%, rgba(7,8,10,0.86) 36%, rgba(7,8,10,0.55) 52%, rgba(7,8,10,0.2) 66%, rgba(7,8,10,0) 78%)',
-          }}
-        />
+            {/* Bottom Ground for Readable Text */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 max-md:hidden"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(7,8,10,0.94) 0%, rgba(7,8,10,0.74) 16%, rgba(7,8,10,0.28) 35%, rgba(7,8,10,0) 50%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 md:hidden"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(7,8,10,0.95) 0%, rgba(7,8,10,0.86) 36%, rgba(7,8,10,0.55) 52%, rgba(7,8,10,0.2) 66%, rgba(7,8,10,0) 78%)',
+              }}
+            />
+          </>
+        )}
 
         {/* Content Layer */}
         <div className="spotlight-layout relative z-20 mx-auto flex min-h-[100svh] w-full max-w-[1400px] flex-col justify-between px-6 pt-28 pb-12 md:px-14 md:pt-32 md:pb-16">
@@ -473,24 +524,32 @@ export function SpotlightRevealHero({
               initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE }}
-              className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/35 px-3.5 py-1.5 backdrop-blur-md"
+              className={`mb-6 inline-flex items-center gap-3 rounded-full px-3.5 py-1.5 backdrop-blur-md ${
+                light
+                  ? 'border border-[#40916C]/25 bg-white/85 shadow-sm'
+                  : 'border border-white/15 bg-black/35'
+              }`}
             >
               {photo && (
                 <img
                   src={photo}
                   alt="Aarthi Karthikeyan"
-                  className="h-7 w-7 rounded-full object-cover object-top ring-1 ring-[#eaeddd]/50"
+                  className={`h-7 w-7 rounded-full object-cover object-top ring-1 ${
+                    light ? 'ring-[#2D6A4F]/40' : 'ring-[#eaeddd]/50'
+                  }`}
                 />
               )}
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#eaeddd]/90">
+              <span className={`h-1.5 w-1.5 rounded-full animate-pulse ${light ? 'bg-[#2D6A4F]' : 'bg-emerald-400'}`} />
+              <span className={`font-mono text-[11px] tracking-[0.14em] uppercase ${light ? 'text-[#1B4332] font-semibold' : 'text-[#eaeddd]/90'}`}>
                 Available · 4 Years 3 Months Exp
               </span>
             </motion.div>
 
             <h1
-              className="m-0 max-w-[16ch] font-display text-[clamp(2.6rem,6.4vw,5.4rem)] leading-[0.95] font-semibold tracking-[-0.035em] text-white"
-              style={{ maskImage: HEADLINE_FADE, WebkitMaskImage: HEADLINE_FADE }}
+              className={`m-0 max-w-[16ch] font-display text-[clamp(2.6rem,6.4vw,5.4rem)] leading-[0.95] font-semibold tracking-[-0.035em] ${
+                light ? 'text-[#12261C]' : 'text-white'
+              }`}
+              style={light ? undefined : { maskImage: HEADLINE_FADE, WebkitMaskImage: HEADLINE_FADE }}
             >
               {lines.map((line, z) => (
                 <span key={z} className="block">
@@ -528,13 +587,17 @@ export function SpotlightRevealHero({
               <div>
                 <motion.p
                   {...entrance(0.42, { x: -40 })}
-                  className="mb-2 font-mono text-xs sm:text-[13px] tracking-[0.08em] text-[#eaeddd]/90"
+                  className={`mb-2 font-mono text-xs sm:text-[13px] tracking-[0.08em] ${
+                    light ? 'text-[#2D6A4F] font-semibold' : 'text-[#eaeddd]/90'
+                  }`}
                 >
                   {subtitle}
                 </motion.p>
                 <motion.p
                   {...entrance(0.5, { x: -60 })}
-                  className="relative z-10 m-0 max-w-[52ch] text-[14.5px] sm:text-[15.5px] leading-relaxed text-white/75"
+                  className={`relative z-10 m-0 max-w-[52ch] text-[14.5px] sm:text-[15.5px] leading-relaxed ${
+                    light ? 'text-[#3D5749]' : 'text-white/75'
+                  }`}
                 >
                   {description}
                 </motion.p>
@@ -576,7 +639,11 @@ export function SpotlightRevealHero({
                     <a
                       href={resumeUrl}
                       download={resumeFileName}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#eaeddd]/30 bg-white/10 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-[#eaeddd]/70 hover:bg-white/20"
+                      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold backdrop-blur-md transition-colors ${
+                        light
+                          ? 'border border-[#2D6A4F] bg-[#2D6A4F] text-white hover:bg-[#1B4332]'
+                          : 'border border-[#eaeddd]/30 bg-white/10 text-white hover:border-[#eaeddd]/70 hover:bg-white/20'
+                      }`}
                     >
                       <Download className="h-4 w-4" />
                       <span>Download Resume</span>
@@ -584,7 +651,11 @@ export function SpotlightRevealHero({
                   )}
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#eaeddd] backdrop-blur-md transition-colors hover:border-white/50 hover:text-white"
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold backdrop-blur-md transition-colors ${
+                      light
+                        ? 'border border-[#40916C]/35 bg-white/85 text-[#12261C] hover:border-[#2D6A4F] hover:bg-[#E2F2E6]'
+                        : 'border border-white/20 bg-black/35 text-[#eaeddd] hover:border-white/50 hover:text-white'
+                    }`}
                   >
                     <span>Contact Me</span>
                   </a>
@@ -595,7 +666,11 @@ export function SpotlightRevealHero({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="GitHub"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/35 text-[#eaeddd]/85 backdrop-blur-md transition-colors hover:border-[#eaeddd]/60 hover:text-white"
+                        className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-colors ${
+                          light
+                            ? 'border border-[#40916C]/30 bg-white/85 text-[#1B4332] hover:border-[#2D6A4F] hover:bg-[#E2F2E6]'
+                            : 'border border-white/15 bg-black/35 text-[#eaeddd]/85 hover:border-[#eaeddd]/60 hover:text-white'
+                        }`}
                       >
                         <Github className="h-4 w-4" />
                       </a>
@@ -604,7 +679,11 @@ export function SpotlightRevealHero({
                       <a
                         href={`mailto:${email}`}
                         aria-label="Email"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/35 text-[#eaeddd]/85 backdrop-blur-md transition-colors hover:border-[#eaeddd]/60 hover:text-white"
+                        className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-colors ${
+                          light
+                            ? 'border border-[#40916C]/30 bg-white/85 text-[#1B4332] hover:border-[#2D6A4F] hover:bg-[#E2F2E6]'
+                            : 'border border-white/15 bg-black/35 text-[#eaeddd]/85 hover:border-[#eaeddd]/60 hover:text-white'
+                        }`}
                       >
                         <Mail className="h-4 w-4" />
                       </a>
@@ -615,7 +694,11 @@ export function SpotlightRevealHero({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="LinkedIn"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/35 text-[#eaeddd]/85 backdrop-blur-md transition-colors hover:border-[#eaeddd]/60 hover:text-white"
+                        className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-colors ${
+                          light
+                            ? 'border border-[#40916C]/30 bg-white/85 text-[#1B4332] hover:border-[#2D6A4F] hover:bg-[#E2F2E6]'
+                            : 'border border-white/15 bg-black/35 text-[#eaeddd]/85 hover:border-[#eaeddd]/60 hover:text-white'
+                        }`}
                       >
                         <Linkedin className="h-4 w-4" />
                       </a>
@@ -625,57 +708,119 @@ export function SpotlightRevealHero({
               </motion.div>
             </div>
 
-            {/* Featured MERN Stack & WhatsApp Automation Live Screen Preview */}
-            {featuredProject && heroScreens.length > 0 && (
+            {/* All-Projects Live 3D Screenshot Showcase in Hero Banner */}
+            {activeHeroProj && heroScreens.length > 0 && (
               <motion.div
                 {...entrance(0.68, { y: 26 })}
-                className="w-full max-w-[360px] rounded-2xl border border-[#eaeddd]/20 bg-[#0b0e0c]/80 p-3.5 backdrop-blur-xl shadow-2xl lg:mb-1"
+                className={`w-full max-w-[420px] rounded-2xl p-4 backdrop-blur-xl shadow-2xl lg:mb-1 ${
+                  light
+                    ? 'border border-[#40916C]/25 bg-white/92 shadow-[0_24px_60px_-15px_rgba(45,106,79,0.2)]'
+                    : 'border border-[#eaeddd]/20 bg-[#0b0e0c]/85'
+                }`}
               >
-                <div className="mb-2.5 flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#8fb379]/40 bg-[#8fb379]/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#cde2be]">
+                {/* Project Switcher Pills for ALL Projects */}
+                <div className="mb-2.5 flex flex-wrap items-center gap-1">
+                  {heroProjects.map((proj, idx) => (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      onClick={() => setHeroProjIdx(idx)}
+                      className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-semibold transition-all ${
+                        idx === heroProjIdx
+                          ? light
+                            ? 'bg-[#2D6A4F] text-white shadow-sm'
+                            : 'bg-[#8fb379] text-[#07080a]'
+                          : light
+                          ? 'bg-[#E2F2E6] text-[#1B4332] hover:bg-[#CBE7D3]'
+                          : 'bg-white/10 text-[#eaeddd]/75 hover:bg-white/20'
+                      }`}
+                    >
+                      {proj.title.split('–')[0].trim().split(' ').slice(0, 2).join(' ')}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <div
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${
+                      light
+                        ? 'border border-[#40916C]/25 bg-[#E2F2E6] text-[#1B4332] font-semibold'
+                        : 'border border-[#8fb379]/40 bg-[#8fb379]/15 text-[#cde2be]'
+                    }`}
+                  >
                     <Layers className="h-3 w-3" />
-                    <span>MERN Stack · Featured</span>
+                    <span>{activeHeroProj.id === 'whatsapp-automation' ? 'MERN Stack · Featured' : activeHeroProj.stack.slice(0, 2).join(' · ')}</span>
                   </div>
-                  <span className="font-mono text-[10px] text-[#eaeddd]/65">
-                    {String(heroScreenIdx + 1).padStart(2, '0')}/{String(heroScreens.length).padStart(2, '0')}
-                  </span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setHeroProjIdx((p) => (p - 1 + heroProjects.length) % heroProjects.length)}
+                      aria-label="Previous project"
+                      className={`rounded-full p-1 transition-colors ${
+                        light ? 'text-[#1B4332] hover:bg-[#E2F2E6]' : 'text-[#eaeddd]/75 hover:bg-white/10'
+                      }`}
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <span className={`font-mono text-[10px] ${light ? 'text-[#4A6356]' : 'text-[#eaeddd]/65'}`}>
+                      {heroScreenIdx + 1}/{heroScreens.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setHeroProjIdx((p) => (p + 1) % heroProjects.length)}
+                      aria-label="Next project"
+                      className={`rounded-full p-1 transition-colors ${
+                        light ? 'text-[#1B4332] hover:bg-[#E2F2E6]' : 'text-[#eaeddd]/75 hover:bg-white/10'
+                      }`}
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => onPreviewProject?.(featuredProject)}
-                  className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-black/60 aspect-[16/10] text-left"
-                  aria-label={`Preview ${featuredProject.title} screenshots`}
+                  onClick={() => onPreviewProject?.(activeHeroProj)}
+                  className={`group relative block w-full overflow-hidden rounded-xl aspect-[16/10] text-left ${
+                    light ? 'border border-[#40916C]/20 bg-[#F4FAF5]' : 'border border-white/10 bg-black/60'
+                  }`}
+                  aria-label={`Preview ${activeHeroProj.title} screenshots`}
                 >
                   <img
                     src={heroScreens[heroScreenIdx].src}
-                    alt={`${featuredProject.title} - ${heroScreens[heroScreenIdx].label}`}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    alt={`${activeHeroProj.title} - ${heroScreens[heroScreenIdx].label}`}
+                    className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                      activeHeroProj.device === 'phone' ? 'object-contain py-1' : 'object-cover object-top'
+                    }`}
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 py-2">
-                    <span className="font-mono text-[10px] text-[#eaeddd]">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 py-2">
+                    <span className="font-mono text-[10px] text-white">
                       {heroScreens[heroScreenIdx].label}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#8fb379]">
-                      Inspect <ArrowUpRight className="h-3 w-3" />
+                      Inspect 3D <ArrowUpRight className="h-3 w-3" />
                     </span>
                   </div>
                 </button>
 
                 <div className="mt-2.5 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-semibold text-white">
-                      {featuredProject.title}
+                    <p className={`truncate font-display text-sm font-bold ${light ? 'text-[#12261C]' : 'text-white'}`}>
+                      {activeHeroProj.title}
                     </p>
-                    <p className="truncate font-mono text-[10px] text-[#eaeddd]/65">
-                      MongoDB · Express · React · Node.js
+                    <p className={`truncate font-mono text-[10px] ${light ? 'text-[#4A6356]' : 'text-[#eaeddd]/65'}`}>
+                      {activeHeroProj.stack.slice(0, 4).join(' · ')}
                     </p>
                   </div>
                   <a
                     href="#projects"
-                    className="shrink-0 rounded-full border border-[#eaeddd]/25 bg-[#eaeddd]/10 px-2.5 py-1 font-mono text-[10px] text-[#eaeddd] transition-colors hover:border-[#eaeddd]/60 hover:bg-[#eaeddd]/20"
+                    className={`shrink-0 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                      light
+                        ? 'border border-[#40916C]/30 bg-[#E2F2E6] text-[#1B4332] hover:bg-[#2D6A4F] hover:text-white'
+                        : 'border border-[#eaeddd]/25 bg-[#eaeddd]/10 text-[#eaeddd] hover:border-[#eaeddd]/60 hover:bg-[#eaeddd]/20'
+                    }`}
                   >
-                    All Screens
+                    Detailed View
                   </a>
                 </div>
 
@@ -687,7 +832,9 @@ export function SpotlightRevealHero({
                       onClick={() => setHeroScreenIdx(idx)}
                       aria-label={`Show ${scr.label}`}
                       className={`h-1.5 flex-1 rounded-full transition-all ${
-                        idx === heroScreenIdx ? 'bg-[#8fb379]' : 'bg-white/15 hover:bg-white/35'
+                        idx === heroScreenIdx
+                          ? light ? 'bg-[#2D6A4F]' : 'bg-[#8fb379]'
+                          : light ? 'bg-[#D2E8D8] hover:bg-[#52B788]' : 'bg-white/15 hover:bg-white/35'
                       }`}
                     />
                   ))}
