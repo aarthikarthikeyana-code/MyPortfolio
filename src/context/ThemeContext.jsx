@@ -1,26 +1,15 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 
-const ThemeContext = createContext({ light: false, toggle: () => {} });
+const ThemeContext = createContext({ light: true, toggle: () => {} });
 
 export function ThemeProvider({ children }) {
-  const [light, setLight] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    const saved = localStorage.getItem('theme-v2');
-    if (saved) return saved === 'light';
-    // Pale Green & White flagship theme
-    return true;
-  });
-
   useEffect(() => {
-    document.documentElement.classList.toggle('light', light);
-    document.documentElement.classList.toggle('dark', !light);
-    localStorage.setItem('theme-v2', light ? 'light' : 'dark');
-  }, [light]);
-
-  const toggle = () => setLight(v => !v);
+    document.documentElement.classList.add('light');
+    document.documentElement.classList.remove('dark');
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ light, toggle }}>
+    <ThemeContext.Provider value={{ light: true, toggle: () => {} }}>
       {children}
     </ThemeContext.Provider>
   );
