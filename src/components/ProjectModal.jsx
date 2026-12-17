@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Play, Pause, Layers, CheckCircle2, Smartphone, Monitor } from 'lucide-react';
+import { X, Play, Pause, Layers, CheckCircle2, Smartphone, Monitor, ExternalLink } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
   const [screenIdx, setScreenIdx] = useState(0);
@@ -31,6 +31,9 @@ export default function ProjectModal({ project, onClose }) {
 
   const isAthirai = project.id === 'athirai';
   const isAgaram = project.id === 'agaram';
+  const isWhatsapp = project.id === 'whatsapp-automation';
+  const isDarkTheme = isAthirai || isAgaram || isWhatsapp;
+  const isLaptop = project.device === 'laptop';
   const hasScreenshots = project.screenshots && project.screenshots.length > 0;
 
   return (
@@ -52,8 +55,8 @@ export default function ProjectModal({ project, onClose }) {
           className={`relative w-full max-w-5xl rounded-3xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto shadow-2xl`}
           style={isAthirai
             ? { background:'linear-gradient(135deg,#04241a,#073828)', border:'1px solid rgba(212,175,55,0.5)', color:'#fff' }
-            : isAgaram
-            ? { background:'linear-gradient(135deg,#031f1b,#063733)', border:'1px solid rgba(16,185,129,0.5)', color:'#fff' }
+            : isAgaram || isWhatsapp
+            ? { background:'linear-gradient(135deg,#031f1b,#063733)', border:'1px solid rgba(34,197,94,0.45)', color:'#fff' }
             : { background:'rgba(255,255,255,0.95)', border:'1px solid rgba(112,40,245,0.2)', color:'#111638', backdropFilter:'blur(20px)' }
           }
         >
@@ -81,17 +84,21 @@ export default function ProjectModal({ project, onClose }) {
               ) : hasScreenshots ? (
                 <div className="flex flex-col items-center gap-3 w-full">
                   <div
-                    className={`relative w-[220px] sm:w-[240px] aspect-[9/19.5] rounded-[34px] p-2 shadow-2xl ${
-                      isAthirai
-                        ? 'bg-gradient-to-br from-[#f3d678] via-[#d4af37] to-[#7c5d12]'
-                        : 'bg-gradient-to-br from-slate-700 to-slate-900'
+                    className={`relative shadow-2xl ${
+                      isLaptop
+                        ? 'w-full max-w-[460px] aspect-[16/10] rounded-2xl p-2 bg-gradient-to-br from-slate-800 via-slate-900 to-black border border-white/15'
+                        : `w-[220px] sm:w-[260px] aspect-[.451] rounded-[34px] p-2 ${
+                            isAthirai
+                              ? 'bg-gradient-to-br from-[#f3d678] via-[#d4af37] to-[#7c5d12]'
+                              : 'bg-gradient-to-br from-slate-700 to-slate-900'
+                          }`
                     }`}
                   >
-                    <div className="w-full h-full rounded-[28px] overflow-hidden bg-black">
+                    <div className={`w-full h-full overflow-hidden bg-black ${isLaptop ? 'rounded-xl' : 'rounded-[28px]'}`}>
                       <img
                         src={project.screenshots[screenIdx].src}
                         alt={`${project.title} - ${project.screenshots[screenIdx].label}`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -170,7 +177,7 @@ export default function ProjectModal({ project, onClose }) {
 
               <p
                 className={`text-sm sm:text-base leading-relaxed ${
-                  isAthirai || isAgaram ? 'text-slate-200' : 'text-muted'
+                  isDarkTheme ? 'text-slate-200' : 'text-muted'
                 }`}
               >
                 {project.description}
@@ -197,7 +204,7 @@ export default function ProjectModal({ project, onClose }) {
                     <span
                       key={tech}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-mono ${
-                        isAthirai || isAgaram
+                        isDarkTheme
                           ? 'bg-white/10 text-white border border-white/20'
                           : 'bg-primary/15 text-white border border-primary/35 font-semibold'
                       }`}
@@ -207,6 +214,21 @@ export default function ProjectModal({ project, onClose }) {
                   ))}
                 </div>
               </div>
+
+              {project.liveUrl && (
+                <div className="pt-2">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-transform hover:scale-[1.02]"
+                    style={{ background: project.accent || '#22c55e', color: '#03150e' }}
+                  >
+                    <span>Visit Live App</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </motion.div>

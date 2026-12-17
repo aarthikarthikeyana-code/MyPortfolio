@@ -7,16 +7,13 @@ export function ThemeProvider({ children }) {
     if (typeof window === 'undefined') return false;
     const saved = localStorage.getItem('theme');
     if (saved) return saved === 'light';
-    // Dark is the flagship mode — only flip to light if explicitly preferred
-    return window.matchMedia('(prefers-color-scheme: light)').matches;
+    // Flagship obsidian botanical theme matches SpotlightRevealHero seamlessly
+    return false;
   });
 
   useEffect(() => {
-    if (light) {
-      document.documentElement.classList.add('light');
-    } else {
-      document.documentElement.classList.remove('light');
-    }
+    document.documentElement.classList.toggle('light', light);
+    document.documentElement.classList.toggle('dark', !light);
     localStorage.setItem('theme', light ? 'light' : 'dark');
   }, [light]);
 

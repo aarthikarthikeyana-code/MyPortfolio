@@ -1,10 +1,10 @@
-// Apply saved theme BEFORE React renders — no flash
+// Apply saved theme BEFORE React renders — default obsidian dark (no flash)
 (function () {
   try {
     const saved = localStorage.getItem('theme');
-    if (saved === 'light') document.documentElement.classList.add('light');
-    else if (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)
-      document.documentElement.classList.add('light');
+    const light = saved === 'light';
+    document.documentElement.classList.toggle('light', light);
+    document.documentElement.classList.toggle('dark', !light);
   } catch {}
 })();
 

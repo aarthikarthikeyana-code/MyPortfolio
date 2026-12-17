@@ -24,7 +24,7 @@ export const PORTFOLIO_DATA = {
 
   navItems: [
     { id: 'home', label: 'Home' },
-    { id: 'about', label: 'Summary' },
+    { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
@@ -35,11 +35,12 @@ export const PORTFOLIO_DATA = {
 
   heroBadges: [
     'React.js',
+    'MERN Stack',
     'Flutter',
     'Dart',
-    'JavaScript ES6+',
+    'Node.js',
+    'MongoDB',
     'Python Django',
-    'Neon PostgreSQL',
     'REST APIs',
   ],
 
@@ -57,12 +58,12 @@ export const PORTFOLIO_DATA = {
     {
       title: 'Backend',
       accent: '#8B5CF6',
-      items: ['Python', 'Django', 'REST APIs', 'JSON'],
+      items: ['Node.js', 'Express.js', 'Python', 'Django', 'REST APIs', 'JSON'],
     },
     {
       title: 'Database',
       accent: '#7C3AED',
-      items: ['Neon PostgreSQL', 'SQL Server', 'MySQL'],
+      items: ['MongoDB', 'SQL', 'Neon PostgreSQL', 'SQL Server', 'MySQL'],
     },
     {
       title: 'UI/UX',
@@ -79,16 +80,21 @@ export const PORTFOLIO_DATA = {
   experience: [
     {
       company: 'BitByte Technologies – Salem',
-      role: 'Android & Mobile App Developer',
+      role: 'Mobile App, MERN Stack & React.js Developer',
       period: 'Jun 2026 – Present',
       badge: 'Current Role',
-      stack: ['Flutter', 'Dart', 'React.js', 'Python Django', 'Neon PostgreSQL'],
+      stack: ['MERN Stack', 'MongoDB', 'Express.js', 'React.js', 'Node.js', 'Flutter', 'Dart', 'Python Django'],
       responsibilities: [
-        'Developing end-to-end Android mobile applications using Flutter & Dart, integrated with scalable Python Django REST APIs and serverless Neon DB (PostgreSQL), deployed on Render.',
-        'Building responsive React.js web interfaces and reusable UI components.',
-        'Integrating Python Django REST APIs backed by Neon PostgreSQL.',
+        'Contributing to the WhatsApp Automation Platform using the MERN stack (MongoDB, Express.js, React.js, Node.js), building dashboard interfaces and frontend-to-backend API workflows.',
+        'Developing end-to-end Android mobile applications using Flutter & Dart, integrated with scalable Python Django REST APIs and serverless Neon DB (PostgreSQL).',
+        'Building responsive React.js web interfaces, reusable UI components, and digital marketing creatives.',
       ],
       apps: [
+        {
+          name: 'WhatsApp Automation Platform',
+          blurb: 'MERN-stack WhatsApp Business SaaS with React dashboard, auth flows & Meta Cloud API.',
+          stack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+        },
         {
           name: 'HRMS App',
           blurb: 'Employee attendance, leave approvals, salary slips & profile management.',
@@ -160,6 +166,34 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: 'whatsapp-automation',
+      title: 'WhatsApp Automation Platform',
+      subtitle: 'MERN Stack SaaS · BitByte Technologies',
+      theme: 'emerald-gold',
+      device: 'laptop',
+      accent: '#8fb379',
+      secondary: '#064e3b',
+      liveUrl: 'https://whats-app-automations.vercel.app/',
+      description:
+        'Full-stack MERN (MongoDB, Express.js, React.js, Node.js) WhatsApp Business Automation SaaS platform built at BitByte Technologies. Features a React.js dashboard UI, Meta Cloud API v21.0 integration, business registration & sign-in flows, and compliance pages.',
+      stack: ['MERN Stack', 'MongoDB', 'Express.js', 'React.js', 'Node.js', 'Meta Cloud API'],
+      screenshots: [
+        { label: 'Landing & Launch', src: '/assets/images/whatsapp-automation/01-landing.png' },
+        { label: 'Sign In', src: '/assets/images/whatsapp-automation/02-login.png' },
+        { label: 'Business Register', src: '/assets/images/whatsapp-automation/03-register.png' },
+        { label: 'Privacy Policy', src: '/assets/images/whatsapp-automation/04-privacy-policy.png' },
+        { label: 'Terms of Service', src: '/assets/images/whatsapp-automation/05-terms.png' },
+        { label: 'Data Deletion', src: '/assets/images/whatsapp-automation/06-data-deletion.png' },
+      ],
+      video: null,
+      highlights: [
+        'Built with the MERN Stack (MongoDB, Express.js, React.js & Node.js)',
+        'React.js SaaS landing page with live launch countdown & email waitlist',
+        'Business registration & authentication flows connected to Express/Node APIs',
+        'Meta WhatsApp Cloud API v21.0 compliance: Privacy Policy, Terms & Data Deletion',
+      ],
+    },
+    {
       id: 'athirai',
       title: 'ATHIRAI – Timeless Jewels',
       subtitle: 'Luxury Indian Heritage Jewellery Mobile App',
@@ -195,13 +229,7 @@ export const PORTFOLIO_DATA = {
         'Android grocery & supermarket shopping application featuring dynamic grocery categories, daily offers, smart basket checkout, and real-time delivery tracking powered by Python Django & Neon PostgreSQL.',
       stack: ['Flutter', 'Dart', 'Android', 'Python Django', 'Neon PostgreSQL'],
       screenshots: [
-        { label: 'Splash – Basket',  src: '/assets/images/agaram/01-splash-basket.jpg' },
-        { label: 'Splash – Receipt', src: '/assets/images/agaram/02-splash-receipt.jpg' },
-        { label: 'Splash – Barcode', src: '/assets/images/agaram/03-splash-barcode.jpg' },
-        { label: 'Login',            src: '/assets/images/agaram/04-login.jpg' },
-        { label: 'Home',             src: '/assets/images/agaram/05-home.jpg' },
-        { label: 'Home – Banners',   src: '/assets/images/agaram/06-home2.jpg' },
-        { label: 'Categories',       src: '/assets/images/agaram/07-categories.jpg' },
+        { label: 'Grocery Home UI', src: '/assets/images/projects/agaram-app.jpg' },
       ],
       video: null,
       highlights: [
@@ -217,12 +245,14 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Flutter Logistics & Shipment Tracking App',
       theme: 'royal-lavender',
       device: 'phone',
-      accent: '#7546E8',
-      secondary: '#3b0764',
+      accent: '#8fb379',
+      secondary: '#0f1814',
       description:
         'Cross-platform Flutter logistics tracking mobile application for monitoring live shipments, route milestones, and delivery status updates via REST APIs.',
       stack: ['Flutter', 'Dart', 'REST APIs', 'Android', 'Mobile UI'],
-      screenshots: [],
+      screenshots: [
+        { label: 'Live Route Tracker', src: '/assets/images/projects/track-and-trace.jpg' },
+      ],
       video: null,
       highlights: [
         'Real-time consignment & route status tracking',
@@ -236,12 +266,14 @@ export const PORTFOLIO_DATA = {
       subtitle: 'Hospitality Platform & Reusable UI Architecture',
       theme: 'royal-lavender',
       device: 'laptop',
-      accent: '#8B5CF6',
-      secondary: '#1e1b4b',
+      accent: '#d8b878',
+      secondary: '#1c1810',
       description:
         'Hospitality reservation platform engineered with reusable Flutter UI components, clean architecture improvements, and relational SQL database integration.',
       stack: ['Flutter', 'Dart', 'SQL Server', 'UI Design', 'REST APIs'],
-      screenshots: [],
+      screenshots: [
+        { label: 'Suite Booking Platform', src: '/assets/images/projects/bee-my-guest.jpg' },
+      ],
       video: null,
       highlights: [
         'Modular reusable UI component architecture',
@@ -255,12 +287,14 @@ export const PORTFOLIO_DATA = {
       subtitle: 'React.js Product & Stock Interface',
       theme: 'royal-lavender',
       device: 'laptop',
-      accent: '#6366F1',
-      secondary: '#17152A',
+      accent: '#a3c28d',
+      secondary: '#111613',
       description:
         'React.js product-management web interface featuring dynamic product listings, multi-parameter filtering, and REST API synchronization.',
       stack: ['React.js', 'JavaScript ES6+', 'HTML5', 'CSS3', 'REST APIs'],
-      screenshots: [],
+      screenshots: [
+        { label: 'Stock Analytics Dashboard', src: '/assets/images/projects/inventory-mgmt.jpg' },
+      ],
       video: null,
       highlights: [
         'Dynamic product listings & instant filtering',
